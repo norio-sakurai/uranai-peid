@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="夫婦・家族・職場の身近な人の星座と血液型を選ぶだけで、その人の「取扱説明書（トリセツ）」が読める占いページです。上手な接し方・地雷・機嫌の直し方・仲直りのコツまで。保存しないので安心。iPhone・Android・パソコンで使えます。" />
+    <link rel="icon" href="data:," />
+    <title>身近な人の「取扱説明書（トリセツ）」占い（夫婦・家族・職場） 星座＋血液型で見る</title>
+    <style>
+      :root {
+        --bg: #f7f3ea;
+        --surface: #fffdf8;
+        --surface-2: #f1e9d8;
+        --ink: #2e2a24;
+        --ink-soft: #5c554a;
+        --line: #ddd2ba;
+        --accent: #9d2c2c;
+        --accent-ink: #ffffff;
+        --gold: #a97e14;
+        --gold-soft: #f3e5bb;
+        --navy: #26324d;
+        --star: #d99a06;
+        --star-off: #d8d2c4;
+        --ok: #2f6b3f;
+        --ok-soft: #e4f1e5;
+        --ng: #9d2c2c;
+        --ng-soft: #fbe9e7;
+        --shadow: 0 2px 10px rgba(60, 48, 20, 0.10);
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191713;
+          --surface: #24211c;
+          --surface-2: #2e2a23;
+          --ink: #f0ead9;
+          --ink-soft: #c4bba6;
+          --line: #4a4436;
+          --accent: #d96a5f;
+          --accent-ink: #1d0f0d;
+          --gold: #d9b545;
+          --gold-soft: #3d3419;
+          --navy: #aebadd;
+          --star: #e5b83c;
+          --star-off: #55503f;
+          --ok: #8fd19e;
+          --ok-soft: #1f3324;
+          --ng: #f0958b;
+          --ng-soft: #40201c;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 16px 56px;
+      }
+
+      header.top {
+        position: relative;
+        background: var(--navy);
+        color: #f5efdd;
+        border-radius: 14px;
+        padding: 24px 22px 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+      }
+      @media (prefers-color-scheme: dark) {
+        header.top { background: #232a3f; color: #f5efdd; }
+      }
+
+      .header-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+      .h-badge {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        letter-spacing: 0.04em;
+      }
+      header.top h1 {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 26px;
+        line-height: 1.4;
+        margin: 0 0 6px;
+        letter-spacing: 0.02em;
+      }
+      header.top .today-line { font-size: 17px; opacity: 0.94; margin: 0; font-weight: 700; }
+      header.top .sub { font-size: 15.5px; opacity: 0.88; margin: 8px 0 0; line-height: 1.6; }
+
+      .face-box { position: absolute; top: 18px; right: 18px; text-align: center; width: 92px; }
+      .face-box img {
+        width: 76px; height: 76px; border-radius: 50%; object-fit: cover;
+        border: 3px solid #d9b545; background: #ffffff;
+      }
+      .face-box .face-cap { font-size: 12px; font-weight: 700; margin-top: 2px; letter-spacing: 0.03em; }
+      header.top h1, header.top .sub, header.top .today-line { padding-right: 100px; }
+
+      .steps {
+        display: flex; align-items: center; justify-content: center; gap: 8px;
+        margin-bottom: 16px; font-size: 14.5px; color: var(--ink-soft);
+      }
+      .step-pill {
+        padding: 5px 14px; border-radius: 999px; border: 1px solid var(--line);
+        background: var(--surface); font-weight: 700; transition: all 0.25s ease;
+      }
+      .step-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px;
+        margin-bottom: 20px;
+        animation: fadeIn 0.35s ease-out;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .card h2 {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 22px; margin: 0 0 12px; line-height: 1.45;
+      }
+      .card h3 { font-size: 19px; margin: 0 0 6px; line-height: 1.5; }
+      p { margin: 0 0 12px; }
+      .small { font-size: 15px; color: var(--ink-soft); }
+
+      .field-label { display: block; font-weight: 700; font-size: 18px; margin: 22px 0 8px; }
+      .field-label:first-of-type { margin-top: 6px; }
+      .opt-tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--ink-soft);
+        border: 1px solid var(--line); border-radius: 999px; padding: 0 9px; margin-left: 6px;
+        vertical-align: 2px; background: var(--surface-2);
+      }
+      .req-tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; color: var(--accent-ink);
+        background: var(--accent); border-radius: 999px; padding: 0 9px; margin-left: 6px; vertical-align: 2px;
+      }
+
+      .sign-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .rel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+      .blood-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      @media (max-width: 480px) {
+        .sign-grid, .rel-grid { grid-template-columns: repeat(2, 1fr); }
+        .blood-grid { grid-template-columns: repeat(2, 1fr); }
+      }
+
+      .sign-btn, .rel-btn, .blood-btn {
+        font-family: inherit; font-weight: 700; color: var(--ink);
+        border: 2px solid var(--line); border-radius: 12px; background: var(--surface-2);
+        cursor: pointer; line-height: 1.35;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+      .sign-btn { min-height: 68px; font-size: 20px; padding: 8px 4px; }
+      .rel-btn { min-height: 64px; font-size: 18px; padding: 8px 6px; }
+      .blood-btn { min-height: 72px; font-size: 25px; padding: 10px 4px; }
+      .sign-sub, .rel-sub, .blood-sub {
+        display: block; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); margin-top: 2px;
+      }
+      .blood-sub { font-size: 13px; }
+      .sign-btn[aria-pressed="true"], .rel-btn[aria-pressed="true"], .blood-btn[aria-pressed="true"] {
+        background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+      }
+      .sign-btn[aria-pressed="true"] .sign-sub,
+      .rel-btn[aria-pressed="true"] .rel-sub,
+      .blood-btn[aria-pressed="true"] .blood-sub { color: var(--accent-ink); opacity: 0.9; }
+
+      .text-input, .select-input {
+        width: 100%; min-height: 54px; font-size: 18px; font-family: inherit; color: var(--ink);
+        background: var(--surface-2); border: 2px solid var(--line); border-radius: 12px; padding: 10px 14px;
+      }
+
+      .sign-btn:focus-visible, .rel-btn:focus-visible, .blood-btn:focus-visible,
+      .text-input:focus-visible, .select-input:focus-visible, button:focus-visible {
+        outline: 3px solid var(--gold); outline-offset: 2px;
+      }
+
+      .btn-primary {
+        display: block; width: 100%; min-height: 60px; margin-top: 24px; font-size: 20px; font-weight: 700;
+        font-family: inherit; border: none; border-radius: 12px; background: var(--accent);
+        color: var(--accent-ink); cursor: pointer; padding: 14px 16px;
+      }
+      .btn-primary:active { transform: translateY(1px); }
+      .btn-big { min-height: 74px; font-size: 22px; border-radius: 14px; }
+      .btn-ghost {
+        min-height: 50px; font-size: 16.5px; font-weight: 700; font-family: inherit;
+        border: 2px solid var(--line); border-radius: 10px; background: var(--surface);
+        color: var(--ink); cursor: pointer; padding: 10px 18px;
+      }
+
+      .error-msg {
+        display: none; background: #fbe9e7; color: #7c1d12; border: 1px solid #e5a49c;
+        border-radius: 10px; padding: 12px 14px; font-size: 16.5px; margin-top: 16px; font-weight: 700;
+      }
+      @media (prefers-color-scheme: dark) {
+        .error-msg { background: #40201c; color: #f3c1ba; border-color: #7a443d; }
+      }
+      .error-msg.show { display: block; }
+
+      .reading-loading-card { text-align: center; padding: 36px 20px; }
+      .reading-spinner {
+        width: 64px; height: 64px; margin: 0 auto 16px; border-radius: 50%;
+        border: 5px solid var(--gold-soft); border-top-color: var(--accent);
+        animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+      .reading-loading-title {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif; font-size: 22px; font-weight: 700;
+        color: var(--accent); margin-bottom: 8px;
+      }
+      .reading-loading-step { font-size: 16.5px; color: var(--ink-soft); min-height: 28px; }
+
+      .profile-row { display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; justify-content: space-between; }
+      .profile-values { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+      .profile-row .p-item { font-size: 18px; }
+      .profile-row .p-item b { font-size: 21px; color: var(--accent); }
+
+      .stars { color: var(--star); font-size: 30px; letter-spacing: 0.12em; line-height: 1.2; }
+      .stars .off { color: var(--star-off); }
+      .stars-sm { font-size: 21px; white-space: nowrap; }
+
+      .overall-head { text-align: center; padding: 4px 0 6px; }
+      .overall-label {
+        display: inline-block; font-size: 14.5px; font-weight: 700; color: var(--gold);
+        background: var(--gold-soft); border: 1px solid var(--gold); padding: 3px 14px;
+        border-radius: 999px; letter-spacing: 0.08em; margin-bottom: 6px;
+      }
+      .overall-title {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 25px; font-weight: 700; margin: 4px 0 4px; line-height: 1.5;
+      }
+      .overall-type { font-size: 18px; font-weight: 700; color: var(--accent); margin: 0 0 6px; }
+      .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 4px; }
+      .chip {
+        font-size: 14.5px; font-weight: 700; padding: 3px 13px; border-radius: 999px;
+        background: var(--surface-2); border: 1px solid var(--line);
+      }
+
+      .synthesis-box {
+        background: var(--surface-2); border-left: 4px solid var(--accent); border-radius: 8px;
+        padding: 14px 16px; margin: 14px 0; font-size: 17.5px; line-height: 1.85;
+      }
+      .synthesis-box p:last-child { margin-bottom: 0; }
+      .long-text { font-size: 18.5px; line-height: 1.9; }
+
+      .sub-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+      @media (max-width: 560px) { .sub-grid { grid-template-columns: 1fr; } }
+      .sub-box { background: var(--surface-2); border-radius: 12px; padding: 16px 16px 10px; }
+      .sub-box .sub-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+      .sub-box h3 { margin: 0; font-size: 18px; }
+      .sub-box p { font-size: 16.5px; line-height: 1.8; }
+
+      .flow-item { display: flex; gap: 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+      .flow-item:first-of-type { border-top: none; padding-top: 4px; }
+      .flow-time { flex: 0 0 78px; font-weight: 700; font-size: 16.5px; color: var(--accent); padding-top: 2px; }
+      .flow-item p { margin: 0; font-size: 17px; line-height: 1.85; }
+
+      .ok-list, .ng-list, .quote-list { list-style: none; margin: 0 0 12px; padding: 0; }
+      .ok-list li, .ng-list li, .quote-list li {
+        position: relative; padding: 12px 14px 12px 46px; margin-bottom: 8px;
+        border-radius: 10px; font-size: 17.5px; line-height: 1.8;
+      }
+      .ok-list li { background: var(--ok-soft); }
+      .ng-list li { background: var(--ng-soft); }
+      .quote-list li { background: var(--gold-soft); }
+      .ok-list li::before, .ng-list li::before, .quote-list li::before {
+        position: absolute; left: 14px; top: 11px; font-weight: 900; font-size: 20px;
+      }
+      .ok-list li::before { content: "◎"; color: var(--ok); }
+      .ng-list li::before { content: "✕"; color: var(--ng); }
+      .quote-list li::before { content: "♪"; color: var(--gold); }
+
+      .advice-box { background: var(--surface-2); border-radius: 12px; padding: 18px; margin-bottom: 12px; }
+      .advice-box p { margin: 0; }
+      .advice-box p + p { margin-top: 10px; }
+
+      .lead-note { font-size: 16px; color: var(--ink-soft); margin-bottom: 12px; }
+
+      .action-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+      .copy-feedback { font-size: 15.5px; font-weight: 700; color: var(--accent); }
+
+      footer.note {
+        font-size: 14.5px; color: var(--ink-soft); text-align: center; padding: 8px 8px 0; line-height: 1.7;
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="face-box">
+          <img src="data:image/webp;base64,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" alt="鑑定士のイラスト" />
+          <div class="face-cap">鑑定：サック</div>
+        </div>
+        <div class="header-badges">
+          <span class="h-badge">夫婦・家族・職場</span>
+          <span class="h-badge">購入者さま専用</span>
+        </div>
+        <h1>身近な人の<br />「取扱説明書（トリセツ）」占い<br /><span style="font-size:17px;font-weight:700;">（夫婦・家族・職場）星座＋血液型で見る</span></h1>
+        <p class="today-line" id="todayLine"></p>
+        <p class="sub">夫婦・家族・職場で使える、あの人との上手な付き合い方がわかります。</p>
+      </header>
+
+      <nav class="steps" aria-label="鑑定のステップ">
+        <span class="step-pill active" id="step1">1. 相手を選ぶ</span>
+        <span>›</span>
+        <span class="step-pill" id="step2">2. トリセツを読む</span>
+      </nav>
+
+      <section class="card" id="setupView" aria-labelledby="setupTitle">
+        <h2 id="setupTitle">取扱説明書を作りたい人を選んでください</h2>
+        <p>気になるあの人の「星座」と「血液型」を選ぶだけ。上手な接し方、地雷ワード、機嫌の直し方、仲直りのコツまで、ひとつの取扱説明書にまとめます。入力内容は保存しません。</p>
+
+        <span class="field-label" id="relLabel">1. その人との関係<span class="req-tag">必須</span></span>
+        <div class="rel-grid" role="group" aria-labelledby="relLabel" id="relGrid"></div>
+
+        <span class="field-label" id="signLabel">2. その人の星座<span class="req-tag">必須</span></span>
+        <div class="sign-grid" role="group" aria-labelledby="signLabel" id="signGrid"></div>
+        <p class="small" style="margin-top:10px;">※星座の下の日付は誕生日の目安です。その人の誕生日にあてはまる星座を押してください。</p>
+
+        <span class="field-label" id="bloodLabel">3. その人の血液型<span class="req-tag">必須</span></span>
+        <div class="blood-grid" role="group" aria-labelledby="bloodLabel">
+          <button type="button" class="blood-btn" data-blood="A" aria-pressed="false">A型<span class="blood-sub">きちょうめん</span></button>
+          <button type="button" class="blood-btn" data-blood="B" aria-pressed="false">B型<span class="blood-sub">マイペース</span></button>
+          <button type="button" class="blood-btn" data-blood="O" aria-pressed="false">O型<span class="blood-sub">おおらか</span></button>
+          <button type="button" class="blood-btn" data-blood="AB" aria-pressed="false">AB型<span class="blood-sub">個性的</span></button>
+        </div>
+
+        <label class="field-label" for="nameInput">4. その人の呼び名<span class="opt-tag">任意</span></label>
+        <input type="text" class="text-input" id="nameInput" maxlength="12" placeholder="例：お母さん、田中さん、うちの息子" autocomplete="off" />
+        <p class="small" style="margin-top:8px;">入れると、取扱説明書のタイトルに名前が入ります。</p>
+
+        <label class="field-label" for="mySign">5. あなた自身の星座<span class="opt-tag">任意</span></label>
+        <select class="select-input" id="mySign"></select>
+        <p class="small" style="margin-top:8px;">選ぶと、あなたとその人との「相性のコツ」も読めます。</p>
+
+        <div class="error-msg" id="setupError" role="alert"></div>
+        <button type="button" class="btn-primary btn-big" id="registerBtn">トリセツを作る</button>
+      </section>
+
+      <section class="card reading-loading-card hidden" id="loadingView" aria-live="polite">
+        <div class="reading-spinner" aria-hidden="true"></div>
+        <div class="reading-loading-title">取扱説明書をまとめています...</div>
+        <div class="reading-loading-step" id="loadingStepText">星座の特徴を読み込んでいます...</div>
+      </section>
+
+      <section class="card hidden" id="profileCard" aria-labelledby="profileTitle">
+        <div class="profile-row">
+          <div class="profile-values">
+            <span class="p-item" id="profileTitle">今回の入力：</span>
+            <span class="p-item">関係 <b id="pRel"></b></span>
+            <span class="p-item">星座 <b id="pSign"></b></span>
+            <span class="p-item">血液型 <b id="pBlood"></b></span>
+          </div>
+          <button type="button" class="btn-ghost" id="resetBtnTop">別の人で作る</button>
+        </div>
+      </section>
+
+      <div id="resultArea" class="hidden"></div>
+
+      <footer class="note">
+        このページは iPhone・Android・パソコンのブラウザでそのまま使えます（外部通信なし。入力した内容は保存しません）。<br />
+        星座や血液型は、人を知るためのひとつの入り口です。結果は楽しいヒントとしてお役立てください。<br />
+        © nonti195
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ================= データ：星座 ================= */
+        var SIGNS = [
+          {
+            name: "牡羊座", range: "3月21日〜4月19日", el: "火", nick: "情熱ダッシュ", kw: ["まっすぐ", "スピード", "負けず嫌い"],
+            core: "思い立ったらすぐ動く、行動派のリーダー気質。裏表がなく、感情がそのまま顔に出る正直な人です。新しいことに飛び込む勇気があり、周りを引っ張る力があります。",
+            strengths: ["決断と行動が早い", "裏表がなく正直", "落ち込んでも立ち直りが早い"],
+            weak: "せっかちで、待たされたり、回りくどい説明が続いたりすると、気持ちが先走ってしまいます。",
+            ok: ["結論から先に、短く伝える", "「あなたに任せたい」と頼りにする"],
+            ng: ["遠回しな言い方や、長い前置きをする", "頭ごなしに命令する、行動を止める"],
+            words: ["「さすが、行動が早いね」", "「あなたがいると前に進めるよ」"],
+            praise: "結果だけでなく、思いきって動いた「勇気」と「スピード」をほめると、とても喜びます。",
+            happy: "目が輝いて声が大きくなり、「次はこうしよう」と計画を語りはじめます。",
+            bad: "口数が急に増えて早口になる、または不機嫌さを隠さず態度に出ます。",
+            fix: "まず「そうだったんだね」と最後まで聞き、気持ちを受け止めてから話しましょう。体を動かす時間をつくると、さっと切り替わります。",
+            ask: "「あなたにしか頼めない」と一言添えて、内容と期限を短く伝えるのがコツです。細かい手順は任せたほうがうまくいきます。",
+            quarrel: "ケンカは早く始まり、早く終わるタイプ。引きずらないので、こちらから先に「さっきは言いすぎたね」と声をかければ、すぐに元通りになります。",
+            charge: "体を動かす、思いきり笑う、新しいことに挑戦する。じっとしているより「動いて発散」で元気が戻ります。",
+            gift: "スポーツ用品、赤やオレンジの小物、体験型のプレゼントが喜ばれます。",
+            secret: "強気に見えて、実は「認めてもらいたい」「役に立ちたい」気持ちが強い人。頼りにされることが何よりの栄養です。",
+            p: [3, 2, 4, 3, 5]
+          },
+          {
+            name: "牡牛座", range: "4月20日〜5月20日", el: "地", nick: "どっしり安定", kw: ["マイペース", "五感", "安心感"],
+            core: "落ち着いていて、一度信頼した人にはとことん誠実な、安定感のある人。おいしいものや心地よい空間など、五感で楽しむことを大切にします。",
+            strengths: ["約束や責任を最後まで守る", "穏やかで安心感がある", "粘り強くコツコツ続けられる"],
+            weak: "変化や急なお願いが苦手で、一度「イヤ」と思うと動きにくくなります。",
+            ok: ["予定や変更は、早めに余裕をもって伝える", "おいしい食事や心地よい時間を一緒に楽しむ"],
+            ng: ["急かす、突然予定を変える", "相手の持ち物やペースを軽く扱う"],
+            words: ["「いつも安心するよ、ありがとう」", "「あなたの選ぶものは間違いないね」"],
+            praise: "「続けている努力」や「ぶれない姿勢」を具体的にほめると、心を開いてくれます。",
+            happy: "表情がゆるみ、のんびりと満足そうに過ごします。食べ物の話題が増えます。",
+            bad: "口数が減り、黙って動かなくなります。「別に」「いいよ」と短く答えるのが合図です。",
+            fix: "無理に聞き出さず、好きな食べ物やあたたかい飲み物を用意して、そっと時間を置きましょう。落ち着いたら自分から話してくれます。",
+            ask: "前もって、理由と一緒に落ち着いて伝えましょう。「なぜ必要か」が分かると、安心して引き受けてくれます。",
+            quarrel: "怒りをため込み、あるときに一気に出ることも。仲直りには時間が必要なので、待つ姿勢と、おいしいものを囲む時間が効果的です。",
+            charge: "ゆっくりお風呂、おいしい食事、自然の中の散歩。心地よいものに囲まれる時間が一番の充電です。",
+            gift: "上質な食べ物、肌ざわりのよい小物、植物などが喜ばれます。",
+            secret: "のんびりして見えて、実は「変わってしまうことへの不安」を抱えやすい人。変わらない味方でいてくれるだけで救われます。",
+            p: [3, 3, 4, 5, 2]
+          },
+          {
+            name: "双子座", range: "5月21日〜6月21日", el: "風", nick: "ひらめき好奇心", kw: ["好奇心", "おしゃべり", "軽やか"],
+            core: "頭の回転が速く、話題が豊富な情報通。軽やかで誰とでも話せる柔軟さがあり、いくつものことを同時に楽しめる人です。",
+            strengths: ["会話上手で場を明るくする", "新しい情報や流行に敏感", "状況に合わせて柔軟に動ける"],
+            weak: "気が変わりやすく、同じことが続くと飽きてしまいがち。気持ちを冗談でごまかすこともあります。",
+            ok: ["会話のキャッチボールを楽しむ", "新しい話題や情報を気軽にシェアする"],
+            ng: ["話を長く一方的に説教する", "束縛する、行動を細かく管理する"],
+            words: ["「話していると楽しい」", "「その発想は面白いね」"],
+            praise: "アイデアや話の面白さ、機転のよさをほめると、ぐっと距離が縮まります。",
+            happy: "よく笑い、話題がどんどん広がります。メッセージの返信も速くなります。",
+            bad: "返事が短くなる、冗談でごまかす、急に話題を変えるなど、軽く流そうとします。",
+            fix: "深刻に問い詰めず、気軽な雑談から入りましょう。話しているうちに自然と本音が出てきます。",
+            ask: "要点を短く、メッセージでも気軽に。選択肢を二、三個示して選んでもらうと、気持ちよく動いてくれます。",
+            quarrel: "言葉で切り返すのが上手なぶん、理屈の応酬になりがち。勝ち負けをつけず、笑いを交えて「まあ、お互いさまだね」と収めるのがコツです。",
+            charge: "おしゃべり、読書、お出かけ、新しい場所探し。刺激と会話が元気のもとです。",
+            gift: "本、おしゃれな文房具、便利グッズ、旅行用品などが喜ばれます。",
+            secret: "社交的に見えて、実は「わかってもらえない」と感じる瞬間もある人。真剣に耳を傾けてもらえることが何よりうれしいのです。",
+            p: [4, 3, 4, 2, 3]
+          },
+          {
+            name: "蟹座", range: "6月22日〜7月22日", el: "水", nick: "やさしい守り", kw: ["共感", "家族", "思いやり"],
+            core: "とても面倒見がよく、身近な人を大切に思う心の持ち主。気持ちの変化に敏感で、仲間や家族を守る力があります。",
+            strengths: ["相手の気持ちを察する力", "家庭的で面倒見がよい", "一度築いた絆を大切にする"],
+            weak: "気持ちが傷つきやすく、ひとりで抱え込みやすい面があります。",
+            ok: ["「ありがとう」「助かったよ」をこまめに伝える", "気持ちを否定せず、まず共感する"],
+            ng: ["冷たい言い方や、気持ちを軽く扱う発言", "身内や大切な人を悪く言う"],
+            words: ["「いつも気づかってくれてありがとう」", "「あなたがいると安心するよ」"],
+            praise: "気づかいや優しさに「ちゃんと気づいているよ」と言葉で返すと、心の底から喜びます。",
+            happy: "穏やかな笑顔で、手料理をふるまったり、周りに気を配ったりします。",
+            bad: "急に無口になる、ため息が増える、遠回しなひとことで気持ちを伝えようとします。",
+            fix: "「何かあった？」とやさしく声をかけ、答えを急がずに寄り添いましょう。理由が分からなくても、そばにいるだけで安心します。",
+            ask: "「お願いできるかな」と気持ちを添えて、やわらかく頼みましょう。感謝の言葉を後から必ず伝えると、次も快く引き受けてくれます。",
+            quarrel: "傷ついた気持ちを長く抱えます。理屈で説明するより、まず「嫌な思いをさせてごめんね」と気持ちに寄り添う謝り方が効きます。",
+            charge: "家でゆっくり過ごす、あたたかい料理、大切な人との時間。安心できる場所で心がほどけます。",
+            gift: "手作りのもの、家族で使える食器、写真入りの小物などが喜ばれます。",
+            secret: "強く守ってくれる人ほど、実は「自分も守られたい」と願っています。弱音を聞いてもらえる安心感を求めています。",
+            p: [3, 5, 2, 3, 3]
+          },
+          {
+            name: "獅子座", range: "7月23日〜8月22日", el: "火", nick: "堂々スポットライト", kw: ["誇り", "華やか", "親分肌"],
+            core: "明るく堂々としていて、人を惹きつける華のある人。面倒見がよく、仲間のためなら力を惜しまない親分肌です。",
+            strengths: ["明るさと存在感", "太っ腹で面倒見がよい", "物事を前向きに引っ張る力"],
+            weak: "プライドが高く、軽く扱われたり、人前で否定されたりするのが苦手です。",
+            ok: ["人前では立てる、感謝を伝える", "頑張りや存在をしっかり認める"],
+            ng: ["人前で恥をかかせる、批判する", "無視する、軽くあしらう"],
+            words: ["「頼りにしてるよ」", "「あなたがいると場が華やぐね」"],
+            praise: "人柄や才能をストレートに、少し大きめにほめるのが正解です。心がこもっていれば素直に喜びます。",
+            happy: "笑い声が大きく、周りにごちそうしたり、場を盛り上げたりします。",
+            bad: "急に偉そうになる、または黙ってふてくされるなど、態度で示します。",
+            fix: "まずは気持ちを認め、「あなたの力が必要なんだ」と伝えましょう。プライドを立てると、すっと機嫌が戻ります。",
+            ask: "「あなたにお願いしたい」と信頼をはっきり言葉にして頼みましょう。感謝も大きめに伝えると、期待以上に動いてくれます。",
+            quarrel: "意地を張りやすいので、追いつめずに逃げ道を作ってあげるのが大切。「あなたの言うことも分かる」と一度受け止めると、素直に歩み寄れます。",
+            charge: "人前で称賛される、楽しいイベントに参加する、好きなことに思いきり打ち込む。主役になれる時間が元気を回復させます。",
+            gift: "少し上質な品、華やかな色の小物、記念になる贈り物が喜ばれます。",
+            secret: "自信家に見えて、実は「本当に必要とされているか」を気にしています。無条件で認めてもらえる場所が必要です。",
+            p: [3, 2, 4, 4, 5]
+          },
+          {
+            name: "乙女座", range: "8月23日〜9月22日", el: "地", nick: "きちんと分析", kw: ["誠実", "細やか", "完璧主義"],
+            core: "細かいところによく気がつき、真面目に物事を整える人。人のために役に立つことに喜びを感じる、縁の下の力持ちです。",
+            strengths: ["気配りと観察力", "責任感が強く正確", "困っている人をそっと助ける"],
+            weak: "自分にも人にも厳しくなりがちで、心配ごとを考えすぎてしまいます。",
+            ok: ["具体的に、分かりやすく伝える", "感謝や気づかいを、小さなことでも言葉にする"],
+            ng: ["いい加減な態度、約束を破る", "細かな努力を当たり前だと思う"],
+            words: ["「丁寧にやってくれて助かる」", "「そこに気づけるのはさすがだね」"],
+            praise: "気づかいや仕事の丁寧さなど、「細かい努力」を見つけてほめると喜びます。",
+            happy: "てきぱきと動き、身の回りを整えたり、周りを気づかったりします。",
+            bad: "細かい指摘が増える、ため息をつく、黙々と作業に没頭するなど、ピリピリします。",
+            fix: "「ここまで一人でやってくれてありがとう」と労い、できることを手伝いましょう。一息つける時間を作るのが一番です。",
+            ask: "目的・手順・期限をはっきり、順序立てて伝えると安心して動けます。あいまいな頼み方は不安のもとです。",
+            quarrel: "理由を整理して話せる人なので、感情的になるより「事実」と「これからどうするか」を落ち着いて話すと仲直りできます。",
+            charge: "部屋を片づける、散歩、静かな時間、健康的な食事。整った環境でほっと息がつけます。",
+            gift: "実用的で質の良いもの、ハーブティー、手帳や文具などが喜ばれます。",
+            secret: "完璧にこなしているようで、実は「ちゃんとできているか」と不安になりがち。「それで十分だよ」の一言が大きな救いです。",
+            p: [3, 4, 2, 3, 2]
+          },
+          {
+            name: "天秤座", range: "9月23日〜10月23日", el: "風", nick: "バランス上手", kw: ["調和", "センス", "公平"],
+            core: "人当たりがよく、場の空気をやわらげる調整役。センスがよく、公平でバランスの取れた考え方ができる人です。",
+            strengths: ["誰とでも円満に付き合える", "美的センスと気配り", "公平に物事を見る力"],
+            weak: "人に合わせすぎて自分の本音を後回しにし、決断に時間がかかります。",
+            ok: ["本音を安心して話せる雰囲気をつくる", "選択肢を整理して、決めるのを手伝う"],
+            ng: ["無理に即決を迫る", "ケンカ腰や乱暴な態度で接する"],
+            words: ["「あなたのセンスって素敵だね」", "「あなたの意見が聞きたいな」"],
+            praise: "センスのよさや、場をまとめる力、気配りをほめると喜びます。",
+            happy: "笑顔で穏やか。おしゃれを楽しんだり、人を紹介してくれたりします。",
+            bad: "愛想よく見えて、実は返事があいまいになります。「どっちでもいいよ」が増えたら要注意です。",
+            fix: "責めずに「本当はどう思ってる？」と聞いてあげましょう。本音を話しても大丈夫だと分かると、ほっとします。",
+            ask: "押しつけずに、相談の形で頼むのがコツ。「お願いしたいんだけど、どうかな」とやわらかく伝えましょう。",
+            quarrel: "争いごとが苦手で、不満をのみ込みがち。穏やかな場所で、先に「あなたの気持ちを聞かせて」と伝えるのが仲直りの近道です。",
+            charge: "美術館、カフェ、おしゃれな空間、気の合う人とのおしゃべり。美しいものに触れると元気になります。",
+            gift: "センスの良い雑貨、香り、花、上品なスイーツなどが喜ばれます。",
+            secret: "みんなに優しい分、本当は自分の気持ちを誰かに受け止めてほしいと思っています。",
+            p: [4, 3, 2, 2, 3]
+          },
+          {
+            name: "蠍座", range: "10月24日〜11月22日", el: "水", nick: "ひそかな情熱", kw: ["深い愛", "集中力", "洞察力"],
+            core: "多くを語らなくても、心の奥に強い思いを秘めた人。人の本質を見抜く力があり、信頼した相手には一途で深い愛情を注ぎます。",
+            strengths: ["集中力とやり抜く力", "洞察力が鋭い", "秘密を守る誠実さ"],
+            weak: "心を許すまで時間がかかり、裏切りや隠しごとに敏感です。",
+            ok: ["誠実に、ごまかさず向き合う", "時間をかけて信頼を積み重ねる"],
+            ng: ["嘘やごまかし、陰口", "秘密を他人に話す、詮索しすぎる"],
+            words: ["「あなたの言うことなら信じられる」", "「ずっと味方だよ」"],
+            praise: "表面的なお世辞より、本質を見る力や粘り強さを、心を込めて伝えるのが効果的です。",
+            happy: "静かに微笑み、ふだん見せない本音や冗談を話してくれます。",
+            bad: "沈黙が長くなる、目が合わなくなる、急に距離を置くなどの変化が出ます。",
+            fix: "問い詰めず、「話したくなったらいつでも聞くよ」と伝えて待ちましょう。信頼されていると感じると、自分から話してくれます。",
+            ask: "理由と本音を正直に伝えて頼むのが一番。隠しごとのない誠実な姿勢が、信頼につながります。",
+            quarrel: "根に持ちやすい面もありますが、本気の謝罪は必ず伝わります。言い訳せず、誠実に謝り、少し時間をおくのが一番です。",
+            charge: "ひとりで静かに過ごす、趣味に没頭する、ぐっすり眠る。深く集中できる時間が回復の鍵です。",
+            gift: "気持ちのこもった手紙、長く使える品、少し落ち着いた色合いのものが喜ばれます。",
+            secret: "強そうに見えて、実は「裏切られること」をいちばん恐れています。変わらない誠実さが何よりの贈り物です。",
+            p: [2, 5, 3, 5, 2]
+          },
+          {
+            name: "射手座", range: "11月23日〜12月21日", el: "火", nick: "自由な冒険家", kw: ["自由", "楽観的", "探究心"],
+            core: "明るく前向きで、自由を愛する冒険家。視野が広く、さっぱりとした気性で、人を笑顔にする楽観的なパワーがあります。",
+            strengths: ["前向きで明るい", "広い視野と好奇心", "さっぱりして根に持たない"],
+            weak: "束縛や細かい決まりごとが苦手で、大事な約束を勢いで引き受けてしまうこともあります。",
+            ok: ["自由に任せ、信頼して見守る", "夢や計画に耳を傾けて応援する"],
+            ng: ["束縛する、細かく管理する", "夢や考えを頭ごなしに否定する"],
+            words: ["「あなたの考え方、好きだな」", "「一緒にいると楽しいよ」"],
+            praise: "前向きな姿勢、チャレンジ精神、視野の広さをほめると、大喜びしてくれます。",
+            happy: "よく笑い、冗談を言い、「今度どこ行こうか」と計画を立てはじめます。",
+            bad: "急に口数が減り、一人になりたがる、または出かけて気分転換しようとします。",
+            fix: "追いかけすぎず、少し自由にさせてあげましょう。気分が晴れると、自分から戻ってきます。",
+            ask: "「お願いできたら助かる」と軽やかに、期限だけははっきり伝えましょう。やらされ感がないと、のびのび動きます。",
+            quarrel: "さっぱりしているぶん、言葉が率直すぎてケンカになることも。時間が経てば忘れるので、笑って流すくらいの余裕が仲直りのコツです。",
+            charge: "旅行、散歩、スポーツ、新しい場所への外出。広い景色の中で心が解放されます。",
+            gift: "旅行グッズ、スポーツ用品、本、異国の雑貨などが喜ばれます。",
+            secret: "自由に見えて、実は「信じて任せてもらえること」にいちばん感激する人。信頼されると責任感が花開きます。",
+            p: [4, 2, 5, 2, 4]
+          },
+          {
+            name: "山羊座", range: "12月22日〜1月19日", el: "地", nick: "コツコツ努力", kw: ["責任感", "忍耐", "堅実"],
+            core: "目標に向かって、まじめにコツコツ積み上げる努力家。責任感が強く、周りから頼りにされる信頼の人です。",
+            strengths: ["責任感と忍耐力", "計画性と現実的な判断", "年齢を重ねるほど魅力が増す"],
+            weak: "頑張りすぎて弱音を吐けず、無口で堅苦しく見られることがあります。",
+            ok: ["努力や実績を認めて、ねぎらう", "約束・時間・マナーを守る"],
+            ng: ["ルーズな態度、約束を軽く扱う", "頑張りを軽んじる、からかう"],
+            words: ["「いつも頑張っているの、見てるよ」", "「あなたがいてくれて本当に助かる」"],
+            praise: "地道な努力や責任感を、結果だけでなく過程までふくめてほめると、報われた気持ちになります。",
+            happy: "表情がふっとゆるみ、ふだん言わない冗談や昔話を語ってくれます。",
+            bad: "いつも以上に無口になり、仕事や用事に没頭して近寄りがたい空気になります。",
+            fix: "「無理しすぎてない？」と一声かけ、休める環境を整えましょう。説教せず、そっとねぎらうのが効きます。",
+            ask: "目的・期限・理由を筋道立てて伝えると、安心して引き受けてくれます。頼むときは敬意を忘れずに。",
+            quarrel: "感情より筋道を大切にします。事実を整理し、「ここは私が悪かった」と非を認めると、真面目に受け止めて許してくれます。",
+            charge: "温泉、規則正しい休息、ひとり時間、好きな趣味にこっそり没頭する。肩の力を抜く時間が回復の鍵です。",
+            gift: "長く使える質の良い品、お茶や和菓子、実用的な小物が喜ばれます。",
+            secret: "強く見せるのが得意ですが、実は「頑張りを誰かに認めてほしい」と願っています。甘えさせてくれる人を求めています。",
+            p: [3, 3, 3, 4, 2]
+          },
+          {
+            name: "水瓶座", range: "1月20日〜2月18日", el: "風", nick: "ひらめき個性派", kw: ["独創性", "自由", "友情"],
+            core: "常識にとらわれず、自分らしい視点を持つ個性派。上下関係なく誰とでも対等に接する、さっぱりとした友情の人です。",
+            strengths: ["独創的なひらめき", "公平で偏見が少ない", "ぶれない自分の軸がある"],
+            weak: "感情を表に出すのが苦手で、周りには少しクールで距離があるように見えます。",
+            ok: ["その人らしさや個性をそのまま認める", "適度な距離感を保つ"],
+            ng: ["「普通はこうでしょ」と型にはめる", "べったりと束縛する"],
+            words: ["「あなたのアイデア、いつもユニークだね」", "「そのままのあなたでいいよ」"],
+            praise: "個性や発想のユニークさを、「あなたらしい」という言葉でほめると、とても喜びます。",
+            happy: "目がきらきらして、新しい発想や趣味の話を夢中で語ってくれます。",
+            bad: "返事が淡々となる、急に距離を置く、人の輪から離れるなど、静かに壁を作ります。",
+            fix: "感情を引き出そうとせず、そっと見守る距離感を保ちましょう。一人の時間を尊重すると、自然に戻ってきます。",
+            ask: "理由と目的を示して、やり方は任せる頼み方が最適です。自由度があるほどいい仕事をしてくれます。",
+            quarrel: "感情的にならず、理屈で解決しようとします。「どう思う？」と対等に話し合う姿勢を見せると、冷静に仲直りできます。",
+            charge: "ひとりで好きなことに没頭する、友人と語る、新しいことを学ぶ。自由な時間が最高の充電です。",
+            gift: "ちょっと変わった雑貨、便利グッズ、本、体験型のプレゼントが喜ばれます。",
+            secret: "クールに見えて、実は「わかってくれる人」をずっと探しています。個性を認められると、一気に心を開きます。",
+            p: [3, 2, 5, 4, 2]
+          },
+          {
+            name: "魚座", range: "2月19日〜3月20日", el: "水", nick: "やさしい夢見人", kw: ["感受性", "やさしさ", "直感"],
+            core: "感受性が豊かで、人の痛みに寄り添える優しい人。直感やイメージ力にすぐれ、芸術的なセンスも持っています。",
+            strengths: ["思いやりと共感力", "豊かな想像力と直感", "争いを避ける穏やかさ"],
+            weak: "流されやすく、頼まれると断れずに疲れてしまうことがあります。",
+            ok: ["やわらかい口調で、安心できる空気をつくる", "気持ちに寄り添い、否定せずに聞く"],
+            ng: ["きつい言い方、大声で責める", "冷たくあしらう、理詰めで追いつめる"],
+            words: ["「あなたの優しさに救われているよ」", "「あなたの感性って素敵だね」"],
+            praise: "優しさ、感性、想像力など、目に見えにくい良さを見つけてほめると、とても喜びます。",
+            happy: "ふんわり穏やかな笑顔で、夢や空想、好きな音楽の話などをしてくれます。",
+            bad: "ぼんやりしたり、涙もろくなったり、いつもより疲れた様子で、そっと一人になろうとします。",
+            fix: "理由を聞き出そうとせず、「そばにいるよ」という安心感を届けましょう。好きな音楽やあたたかい飲み物も効果的です。",
+            ask: "やさしい言葉で、背景や気持ちも一緒に伝えましょう。無理に引き受けていないか、「断ってもいいからね」と添えるのも大切です。",
+            quarrel: "ケンカをすると傷ついて、自分を責めてしまいます。責めずに「あなたは悪くないよ」と気持ちを包み込む仲直りが、一番効きます。",
+            charge: "ゆっくり眠る、音楽や映画、水辺の散歩、お風呂。静かで心地よい世界にひたる時間が回復になります。",
+            gift: "香り・音楽・本・やわらかなブランケットなど、やさしい雰囲気のものが喜ばれます。",
+            secret: "人のことを優先しすぎて、自分の気持ちが分からなくなることも。「あなたはどうしたい？」と聞いてもらえることが宝物です。",
+            p: [4, 5, 3, 2, 3]
+          }
+        ];
+
+        /* ================= データ：血液型 ================= */
+        var BLOODS = {
+          A: {
+            label: "A型", nick: "きちんと慎重",
+            core: "責任感が強く、まわりの空気を読む慎重派。物事を丁寧に準備し、周囲への気配りを欠かさない人です。",
+            ok: ["事前に予定や流れを共有する", "気づかいへの感謝を言葉にする"],
+            ng: ["急な変更や、無計画な丸投げ", "不満を表に出さない人を「なんで言わないの」と責める"],
+            words: ["「いつも気をつかってくれてありがとう」"],
+            comm: "本音をぐっとこらえがち。「無理していない？」と聞いてあげると、遠慮が少しゆるみます。",
+            bad: "不満を言わずに我慢して、ため息や口数の減少で伝えようとします。",
+            fix: "安心して話せる場所と時間を用意し、「責めないから聞かせてね」と先に伝えましょう。",
+            quarrel: "ため込んだ気持ちが後から出てくることも。早めに「気になることはない？」と声をかけておくと、大きなケンカを防げます。",
+            charge: "整った部屋、静かな時間、計画的な休み。予定が整うと安心して休めます。",
+            secret: "完璧であろうとするぶん、本当は誰かに「頑張りすぎなくていい」と言ってもらいたいのです。",
+            m: [0, 1, -1, 0, -1]
+          },
+          B: {
+            label: "B型", nick: "自由なマイペース",
+            core: "好奇心が強く、自分の世界を持つマイペースな人。興味のあることには驚くほどの集中力を発揮します。",
+            ok: ["自由にできる余白を認める", "好きなことの話を楽しく聞く"],
+            ng: ["急かす、ペースを乱す", "興味のあることを否定する"],
+            words: ["「あなたの発想、本当に面白いね」"],
+            comm: "感じたことをストレートに言いますが、悪気はありません。受け流しながら、言葉の奥の気持ちを受け止めましょう。",
+            bad: "ふいっと一人になる、または思ったことを率直に言い放ちます。",
+            fix: "少し距離を置いて好きなことをさせ、落ち着いてから話しかけましょう。",
+            quarrel: "さっぱりしていて、後に引きません。言葉が強くても本心ではないことが多いので、気持ちを切り替えて笑顔で話しかけるとすぐ仲直りできます。",
+            charge: "趣味に没頭、ひとりでぶらり、好きな場所へのお出かけ。自分のペースで過ごすのが一番です。",
+            secret: "自由に見えて、実は「ありのままを受け入れてほしい」という思いが強い人。理解者がいるだけで安心します。",
+            m: [-1, -1, 1, 1, 1]
+          },
+          O: {
+            label: "O型", nick: "おおらか親分肌",
+            core: "大らかで包容力があり、人間関係を大切にする仲間思いの人。目標に向かって進む意志の強さと、情の深さを併せ持ちます。",
+            ok: ["仲間として信頼し、頼りにする", "感謝やねぎらいを言葉にする"],
+            ng: ["軽く扱う、のけ者にする", "人前での否定や陰口"],
+            words: ["「あなたがいてくれると心強いよ」"],
+            comm: "細かいことは気にしませんが、大事なところはしっかり見ています。結論と気持ちをシンプルに伝えると通じます。",
+            bad: "表面は明るくても、いつもより声が大きく、イライラが言動にもれてきます。",
+            fix: "気持ちを聞く時間をとり、「頼りにしてるよ」と一言伝えましょう。気分転換に食事へ誘うのも効果的です。",
+            quarrel: "情に厚く、きちんと向き合えば心を開きます。言い訳せず、真正面から「ごめん」と伝えるのが仲直りの近道です。",
+            charge: "仲間と食事、体を動かす、笑い合う。人とのふれあいが元気になります。",
+            secret: "頼もしく振る舞うぶん、「自分も誰かに頼りたい」という気持ちを隠しています。",
+            m: [1, -1, 0, 0, 1]
+          },
+          AB: {
+            label: "AB型", nick: "クールな二面性",
+            core: "冷静で分析力があり、合理的な判断が得意な人。優しさとクールさ、マイペースと気配りなど、いくつもの面を併せ持つ個性派です。",
+            ok: ["距離感を尊重し、気持ちの切り替えを待つ", "考え方や感性を面白がる"],
+            ng: ["感情を押しつける、詮索しすぎる", "「前と言うことが違う」と決めつける"],
+            words: ["「あなたのバランス感覚、頼りになる」"],
+            comm: "本音をあまり出さないぶん、理屈や冗談の中にヒントがあります。さりげなく様子を見てあげましょう。",
+            bad: "表情が読めなくなる、そっけなくなる、少し皮肉っぽくなるなどの変化が出ます。",
+            fix: "気持ちを追及せず、一人の時間を認めましょう。落ち着いてから、軽い話題で話しかけるのがおすすめです。",
+            quarrel: "感情より理屈で整理して話します。冷静に事実を確認し、「どう思う？」と聞く姿勢が仲直りにつながります。",
+            charge: "ひとりの時間、読書や映画、静かな空間。頭と心をリセットする時間が欠かせません。",
+            secret: "「わかりにくい人」と思われがちですが、本当は理解されたい気持ちがとても強い人です。",
+            m: [-1, 0, 1, 0, -1]
+          }
+        };
+
+        /* ================= データ：組み合わせ・関係・相性 ================= */
+        var COMBO = {
+          A: {
+            "火": "情熱的な行動力を、慎重さがやさしく支えるタイプ。やる気はあるのに「失敗しないか」と考えて、動き出す前に力が入りがちです。背中をそっと押す言葉が効きます。",
+            "地": "誠実さと堅実さが二重に重なる、とても信頼できるタイプ。頑張りすぎて疲れやすいので、「休むのも仕事のうちだよ」と伝えてあげてください。",
+            "風": "頭の回転と気配りを兼ね備えたタイプ。気がつきすぎて考え込んでしまう場面も。ひと呼吸おける雑談の時間が支えになります。",
+            "水": "思いやりと繊細さが深いタイプ。人のために心をくだき、自分の疲れに気づきにくいので、気持ちを聞いてあげる時間が何よりの贈り物です。"
+          },
+          B: {
+            "火": "情熱とマイペースが合わさった、エネルギッシュなタイプ。自分で決めたいので、選択肢を渡して任せるとやる気を出します。",
+            "地": "のんびり頑固で、自分のこだわりを大切にするタイプ。急かさず、納得できる理由を添えれば、驚くほど粘り強く力を発揮します。",
+            "風": "好奇心とひらめきがはじけるタイプ。興味が次々移るので、全部につき合うより、楽しそうな話を聞いてあげるのがコツです。",
+            "水": "感受性と自由さを併せ持つタイプ。気分の波があっても自然なもの。ふんわり見守ると、持ち前の優しさが戻ってきます。"
+          },
+          O: {
+            "火": "明るく頼もしい、まさに親分肌のタイプ。周りを引っ張るぶん疲れを見せないので、「ありがとう、休んでね」とねぎらってあげてください。",
+            "地": "どっしりした安心感の持ち主。信頼した相手には惜しみなく力を貸します。小さな約束を守り続けることが、深い絆につながります。",
+            "風": "社交的で面倒見がよく、人と人をつなぐタイプ。いろんな人に気を配るので、「今日は何も考えず休んでいいよ」の一言が効きます。",
+            "水": "情が深くあたたかいタイプ。人の痛みを自分のことのように感じるので、感謝と共感の言葉を惜しまないでください。"
+          },
+          AB: {
+            "火": "情熱と冷静さが同居する、独特の迫力のタイプ。熱く語ったあとにすっと引くことも。その切り替えを温かく見守ってください。",
+            "地": "合理的で現実的、しかもまじめなタイプ。無駄を嫌うぶん、感情表現は控えめ。行動で示す誠実さを分かってあげると喜びます。",
+            "風": "知的で自由、個性がきわだつタイプ。独自の世界観を尊重し、押しつけずに対等に話すと、ぐっと近づけます。",
+            "水": "繊細で神秘的な雰囲気を持つタイプ。ふだんはクールでも、内側ではたくさん感じています。静かな思いやりが一番届きます。"
+          }
+        };
+
+        var RELATIONS = [
+          { id: "partner", label: "夫婦・パートナー", sub: "恋人も含む", title: "夫婦・パートナーとして大切なこと" },
+          { id: "family", label: "家族", sub: "親・きょうだいなど", title: "家族として大切なこと" },
+          { id: "work", label: "職場の人", sub: "上司・同僚・部下", title: "職場の人と向き合うときに大切なこと" },
+          { id: "friend", label: "友人", sub: "仲のよい人", title: "友人として大切なこと" },
+          { id: "child", label: "お子さん", sub: "子ども・孫", title: "お子さんと向き合うときに大切なこと" }
+        ];
+
+        var REL_TEXT = {
+          partner: {
+            "火": "気持ちをまっすぐ伝え合うのが一番。記念日や「好き」の言葉を惜しまず、一緒に楽しめる体験を増やすと、関係がいきいきします。",
+            "地": "安心と安定が愛情のものさし。約束を守り、日々の小さな習慣を大切にすることが、深い信頼を育てます。",
+            "風": "会話と好奇心がカギ。何でも話せる関係を作り、お互いの自由な時間も尊重すると、長続きします。",
+            "水": "心のつながりが何より大切。気持ちを言葉と態度で示し、寂しさに気づいてあげると、絆がぐっと深まります。"
+          },
+          family: {
+            "火": "家族でも率直に伝えるのが基本。ただし言い方ひとつで衝突しやすいので、「ありがとう」を先に伝える習慣をおすすめします。",
+            "地": "安心できる日常がいちばんの贈り物。食卓や習慣を大切にし、小さな変化は事前に伝えておくと穏やかに過ごせます。",
+            "風": "おしゃべりが家の潤滑油に。頭ごなしの意見より、「どう思う？」と聞く姿勢で、風通しのよい関係になります。",
+            "水": "気持ちに寄り添ってもらえることが安心感に。口に出さない疲れや寂しさにも、さりげなく目を向けてあげてください。"
+          },
+          work: {
+            "火": "目標とスピードが共通語。結論から話し、任せるところは任せ、成果をしっかり認めると、頼れる味方になります。",
+            "地": "報告・連絡・相談と約束の厳守が信頼のもと。無理なスケジュールを避け、堅実な仕事ぶりを正当に評価しましょう。",
+            "風": "情報共有と意見交換を大切に。自由な発想を引き出す雰囲気づくりと、仕事の優先順位の確認が好相性につながります。",
+            "水": "雰囲気と人間関係を重んじます。感謝をこまめに伝え、ひとりに負担が集中しないよう気を配ると、力を発揮してくれます。"
+          },
+          friend: {
+            "火": "一緒に動く、挑戦する、盛り上がる。ノリのよさが友情を深めます。本音で冗談を言い合える関係を大切にしましょう。",
+            "地": "派手さはなくても、長く続く関係を築けるタイプ。食事や季節のイベントなど、定番の楽しみを共有すると安心です。",
+            "風": "話題の幅が友情を支えます。連絡はマメすぎなくてよいので、思い出したときに気軽に声をかけるのが合います。",
+            "水": "心を開くのにやや時間がかかりますが、一度打ち解けると一生の友に。悩みを聞き合える関係を大切にしましょう。"
+          },
+          child: {
+            "火": "元気いっぱいの行動派。叱る前に「やりたかったんだね」と気持ちを受け止め、体を動かす機会を十分に与えましょう。",
+            "地": "マイペースで着実な子。急かさず、毎日の習慣やルーティンを整えてあげると安心して成長します。",
+            "風": "好奇心旺盛でおしゃべり好き。「なぜ？」にていねいに付き合い、いろいろな経験をさせてあげましょう。",
+            "水": "感受性が豊かでやさしい子。気持ちを言葉にする手助けをし、安心して甘えられる居場所を作ってあげましょう。"
+          }
+        };
+
+        var COMPAT = {
+          same: "同じエレメントどうし。考え方や感じ方が自然に似ていて、説明しなくても通じ合える安心感があります。反面、同じ弱点も似やすいので、お互いの「やりすぎ」に気づいたら、笑って声をかけ合いましょう。",
+          good: "とても相性のよい組み合わせ。お互いの良さを引き出し合い、自然に支え合える関係です。ここぞという場面では、素直に頼り合うと、さらに絆が深まります。",
+          spice: "違いがたくさんあるぶん、新鮮な刺激をもらえる組み合わせ。ペースや考え方の違いは「間違い」ではなく「個性」と受け止めると、お互いに学び合える関係になります。"
+        };
+        var COMPAT_ME = {
+          "火": "あなたの勢いは、相手にはときに強く映ることがあります。結論の前に、気持ちを一言添えるとやわらぎます。",
+          "地": "あなたの安定感は、相手にとって安心のもと。ただ、慎重さが相手には「動かない」と映ることもあるので、考えを言葉にして共有しましょう。",
+          "風": "あなたの軽やかさは場を和ませますが、相手には「受け流された」と感じられることも。大事な話ほど、じっくり聞く姿勢を見せましょう。",
+          "水": "あなたの思いやりは相手に届いています。察してもらうのを待つより、気持ちを言葉にして伝えると、ずれが減ります。"
+        };
+
+        var PARAMS = [
+          { key: "easy", label: "扱いやすさ", t: {
+            lo: "少しコツがいるタイプ。ポイントさえ押さえれば、深い信頼関係を築けます。",
+            mid: "基本は付き合いやすく、ときどき気をつけたい場面があるタイプ。",
+            hi: "素直で付き合いやすいタイプ。ただ、気をつかって無理をしていないか、ときどき気にかけてあげてください。" } },
+          { key: "sens", label: "繊細さ", t: {
+            lo: "細かいことは気にしないタイプ。ただ、本当に傷ついたときは顔に出さないこともあります。",
+            mid: "ふだんは平気でも、大事な場面では繊細になります。",
+            hi: "言葉や態度をよく受け止める、繊細なタイプ。ひとこと添える心づかいが効きます。" } },
+          { key: "pace", label: "マイペース度", t: {
+            lo: "周りに合わせるのが上手なタイプ。合わせすぎて疲れていないか見てあげてください。",
+            mid: "状況に応じて、合わせることも自分のペースを守ることもできます。",
+            hi: "自分のリズムを大切にするタイプ。急かさず、待つ姿勢が好印象です。" } },
+          { key: "stub", label: "頑固度", t: {
+            lo: "柔軟で、意見を聞き入れてくれるタイプ。",
+            mid: "納得できれば動いてくれるタイプ。理由を添えると通じます。",
+            hi: "一度決めたら簡単には曲げないタイプ。説得より、まず気持ちを理解することが近道です。" } },
+          { key: "love", label: "気持ちの出しやすさ", t: {
+            lo: "愛情や感謝を言葉にするのは少し照れくさいタイプ。行動や態度にこそ本心があらわれます。",
+            mid: "気持ちを出すときと、しまうときの両方があるタイプ。",
+            hi: "好意や感情をまっすぐ表に出すタイプ。気持ちを受け取ったら、言葉で返すと喜ばれます。" } }
+        ];
+
+        var LOADING_STEPS = [
+          "星座の特徴を読み込んでいます...",
+          "血液型の傾向を重ねています...",
+          "上手な接し方をまとめています...",
+          "取扱説明書をしあげています..."
+        ];
+
+        /* ================= 状態・要素 ================= */
+        var sel = { rel: "", sign: "", blood: "" };
+        var latestCopyText = "";
+        var loadingTimer = null;
+
+        function $(id) { return document.getElementById(id); }
+        var el = {
+          todayLine: $("todayLine"), step1: $("step1"), step2: $("step2"),
+          setupView: $("setupView"), relGrid: $("relGrid"), signGrid: $("signGrid"),
+          nameInput: $("nameInput"), mySign: $("mySign"), setupError: $("setupError"), registerBtn: $("registerBtn"),
+          loadingView: $("loadingView"), loadingStepText: $("loadingStepText"),
+          profileCard: $("profileCard"), pRel: $("pRel"), pSign: $("pSign"), pBlood: $("pBlood"), resetBtnTop: $("resetBtnTop"),
+          resultArea: $("resultArea")
+        };
+
+        function esc(s) {
+          return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+        function signByName(n) {
+          for (var i = 0; i < SIGNS.length; i++) { if (SIGNS[i].name === n) return SIGNS[i]; }
+          return null;
+        }
+        function relById(id) {
+          for (var i = 0; i < RELATIONS.length; i++) { if (RELATIONS[i].id === id) return RELATIONS[i]; }
+          return null;
+        }
+        function clamp(n) { return Math.max(1, Math.min(5, n)); }
+
+        var d = new Date();
+        el.todayLine.textContent = "本日は " + d.getFullYear() + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日 です";
+
+        function setStep(n) {
+          el.step1.classList.toggle("active", n === 1);
+          el.step2.classList.toggle("active", n === 2);
+        }
+
+        /* ================= 入力画面の組み立て ================= */
+        function pressGroup(container, attr, value) {
+          var btns = container.querySelectorAll("button");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].setAttribute("aria-pressed", btns[i].getAttribute(attr) === value ? "true" : "false");
+          }
+        }
+
+        RELATIONS.forEach(function (r) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "rel-btn"; b.setAttribute("data-rel", r.id); b.setAttribute("aria-pressed", "false");
+          b.appendChild(document.createTextNode(r.label));
+          var s = document.createElement("span"); s.className = "rel-sub"; s.textContent = r.sub; b.appendChild(s);
+          b.addEventListener("click", function () { sel.rel = r.id; pressGroup(el.relGrid, "data-rel", r.id); el.setupError.classList.remove("show"); });
+          el.relGrid.appendChild(b);
+        });
+
+        SIGNS.forEach(function (sg) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "sign-btn"; b.setAttribute("data-sign", sg.name); b.setAttribute("aria-pressed", "false");
+          b.appendChild(document.createTextNode(sg.name));
+          var s = document.createElement("span"); s.className = "sign-sub"; s.textContent = sg.range; b.appendChild(s);
+          b.addEventListener("click", function () { sel.sign = sg.name; pressGroup(el.signGrid, "data-sign", sg.name); el.setupError.classList.remove("show"); });
+          el.signGrid.appendChild(b);
+        });
+
+        var bloodBtns = document.querySelectorAll(".blood-btn");
+        for (var bi = 0; bi < bloodBtns.length; bi++) {
+          (function (btn) {
+            btn.addEventListener("click", function () {
+              sel.blood = btn.getAttribute("data-blood");
+              for (var k = 0; k < bloodBtns.length; k++) {
+                bloodBtns[k].setAttribute("aria-pressed", bloodBtns[k] === btn ? "true" : "false");
+              }
+              el.setupError.classList.remove("show");
+            });
+          })(bloodBtns[bi]);
+        }
+
+        (function buildMySign() {
+          var o = document.createElement("option");
+          o.value = ""; o.textContent = "選ばない"; el.mySign.appendChild(o);
+          SIGNS.forEach(function (sg) {
+            var op = document.createElement("option");
+            op.value = sg.name; op.textContent = sg.name + "（" + sg.range + "）";
+            el.mySign.appendChild(op);
+          });
+        })();
+
+        /* ================= 部品 ================= */
+        function stars(n) {
+          var s = "";
+          for (var i = 1; i <= 5; i++) { s += i <= n ? "★" : '<span class="off">★</span>'; }
+          return '<span class="stars stars-sm" role="img" aria-label="5段階中' + n + '">' + s + "</span>";
+        }
+        function card(title, inner) {
+          return '<section class="card"><h2>' + title + "</h2>" + inner + "</section>";
+        }
+        function list(cls, items) {
+          return '<ul class="' + cls + '">' + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+        }
+        function row(label, text) {
+          return '<div class="flow-item"><div class="flow-time">' + esc(label) + "</div><p>" + esc(text) + "</p></div>";
+        }
+
+        /* ================= トリセツ生成 ================= */
+        function build(opt) {
+          var S = signByName(opt.sign);
+          var B = BLOODS[opt.blood];
+          var R = relById(opt.rel);
+          var name = opt.name ? opt.name : "大切なあの人";
+          var levels = [];
+          var plain = [];
+
+          // 5つの数値
+          var vals = S.p.map(function (v, i) { return clamp(v + B.m[i]); });
+
+          var html = "";
+
+          // 1. 表紙
+          var combo = COMBO[opt.blood][S.el];
+          html += '<section class="card"><div class="overall-head">' +
+            '<div class="overall-label">取扱説明書（トリセツ）</div>' +
+            '<div class="overall-title">「' + esc(name) + '」の取扱説明書</div>' +
+            '<p class="overall-type">' + esc(S.name) + "×" + esc(B.label) + "　" + esc(S.nick) + "×" + esc(B.nick) + "タイプ</p>" +
+            '<div class="chips">' + S.kw.map(function (k) { return '<span class="chip">' + esc(k) + "</span>"; }).join("") + "</div>" +
+            '<div style="margin-top:8px;"><span class="small">扱いやすさ　</span>' + stars(vals[0]) + "</div>" +
+            "</div>" +
+            '<div class="synthesis-box"><p>' + esc(S.core) + "</p><p>" + esc(B.core) + "</p></div>" +
+            '<p class="long-text">' + esc(S.name + "×" + B.label + "のこの方は、" + combo) + "</p></section>";
+
+          // 2. 基本スペック
+          html += card("基本スペック",
+            row("星座", S.name + "（" + S.range + "）・" + S.el + "のエレメント") +
+            row("血液型", B.label) +
+            row("得意なこと", S.strengths.join("／")) +
+            row("苦手なこと", S.weak));
+
+          // 3. 取扱いレベル
+          var lv = "";
+          PARAMS.forEach(function (p, i) {
+            var v = vals[i];
+            var t = v <= 2 ? p.t.lo : (v === 3 ? p.t.mid : p.t.hi);
+            lv += '<div class="sub-box"><div class="sub-top"><h3>' + esc(p.label) + "</h3>" + stars(v) + "</div><p>" + esc(t) + "</p></div>";
+            levels.push(p.label + "：" + "★".repeat(v) + "☆".repeat(5 - v) + "　" + t);
+          });
+          html += card("取扱いレベル", '<div class="sub-grid">' + lv + "</div>");
+
+          // 4. 上手な接し方
+          var okItems = S.ok.concat(B.ok);
+          html += card("上手な接し方（これをすると喜ばれます）", list("ok-list", okItems) +
+            '<div class="advice-box"><p>' + esc(B.comm) + "</p></div>");
+
+          // 5. NG
+          var ngItems = S.ng.concat(B.ng);
+          html += card("やってはいけないこと（地雷注意）", list("ng-list", ngItems) +
+            '<p class="small">うっかりやってしまっても大丈夫。気づいた時点で「ごめんね」と伝えれば、たいていは修復できます。</p>');
+
+          // 6. 喜ぶ言葉
+          var wordItems = S.words.concat(B.words);
+          html += card("喜ぶ言葉・ほめ方", list("quote-list", wordItems) +
+            '<div class="advice-box"><p>' + esc(S.praise) + "</p></div>");
+
+          // 7. 機嫌
+          html += card("機嫌の取扱説明",
+            row("上機嫌のとき", S.happy) +
+            row("不機嫌のサイン", S.bad + "　また、" + B.bad) +
+            row("直し方", S.fix + "　" + B.fix));
+
+          // 8. お願い・相談
+          html += card("お願いごと・相談のしかた", '<div class="advice-box"><p>' + esc(S.ask) + "</p></div>");
+
+          // 9. ケンカ・仲直り
+          html += card("ケンカしたときの仲直りのコツ",
+            '<div class="advice-box"><p>' + esc(S.quarrel) + "</p><p>" + esc(B.quarrel) + "</p></div>");
+
+          // 10. 充電・贈り物
+          html += card("元気になる方法・喜ぶプレゼント",
+            row("充電方法", S.charge + "　" + B.charge) +
+            row("贈り物", S.gift));
+
+          // 11. 関係別
+          var relText = REL_TEXT[opt.rel][S.el];
+          html += card(esc(R.title), '<p class="long-text">' + esc(relText) + "</p>");
+
+          // 12. 相性（任意）
+          var compatText = "";
+          if (opt.mySign) {
+            var M = signByName(opt.mySign);
+            var cat;
+            if (M.el === S.el) { cat = "same"; }
+            else if ((M.el === "火" && S.el === "風") || (M.el === "風" && S.el === "火") ||
+                     (M.el === "地" && S.el === "水") || (M.el === "水" && S.el === "地")) { cat = "good"; }
+            else { cat = "spice"; }
+            var head = (M.name === S.name) ? "同じ星座どうしは、長所も弱点も鏡のよう。" : "";
+            compatText = head + COMPAT[cat] + COMPAT_ME[M.el];
+            html += card("あなた（" + esc(M.name) + "）との相性のコツ",
+              '<div class="advice-box"><p>' + esc(compatText) + "</p></div>");
+          }
+
+          // 13. 本音
+          html += card("実は…こんな本音があります",
+            '<div class="advice-box"><p>' + esc(S.secret) + "</p><p>" + esc(B.secret) + "</p></div>");
+
+          // 14. 3つのアクション
+          var acts = [
+            S.ok[0],
+            B.ok[0],
+            "こんな言葉を伝えてみましょう：" + S.words[0]
+          ];
+          html += card("今日からできる3つのこと", list("ok-list", acts));
+
+          // 15. おわりに
+          html += card("取扱説明書の最後に",
+            '<p class="long-text">星座や血液型は、その人を知るためのひとつの入り口にすぎません。同じ星座・血液型でも、育った環境や経験によって、人の個性はさまざまです。</p>' +
+            '<p class="long-text">この取扱説明書は、会話のきっかけやヒントとして使ってください。いちばん信頼できるトリセツは、目の前のその人をよく見て、気持ちを聞くことから生まれます。あなたの「知りたい」という気持ちが、すでに素敵な第一歩です。</p>' +
+            '<div class="action-bar"><button type="button" class="btn-ghost" id="copyResultBtn">結果をコピーする</button>' +
+            '<button type="button" class="btn-ghost" id="resetBtnBottom">別の人で作る</button>' +
+            '<span class="copy-feedback" id="copyFeedback" aria-live="polite"></span></div>');
+
+          // コピー用テキスト
+          var L = [];
+          L.push("【" + name + "の取扱説明書（トリセツ）】");
+          L.push(S.name + "×" + B.label + "　" + S.nick + "×" + B.nick + "タイプ（" + R.label + "）");
+          L.push("");
+          L.push("■基本");
+          L.push(S.core);
+          L.push(B.core);
+          L.push(combo);
+          L.push("");
+          L.push("■取扱いレベル");
+          levels.forEach(function (x) { L.push(x); });
+          L.push("");
+          L.push("■上手な接し方");
+          okItems.forEach(function (x) { L.push("◎" + x); });
+          L.push("");
+          L.push("■やってはいけないこと");
+          ngItems.forEach(function (x) { L.push("✕" + x); });
+          L.push("");
+          L.push("■喜ぶ言葉");
+          wordItems.forEach(function (x) { L.push(x); });
+          L.push(S.praise);
+          L.push("");
+          L.push("■機嫌");
+          L.push("上機嫌：" + S.happy);
+          L.push("不機嫌のサイン：" + S.bad + " " + B.bad);
+          L.push("直し方：" + S.fix + " " + B.fix);
+          L.push("");
+          L.push("■お願いのしかた");
+          L.push(S.ask);
+          L.push("");
+          L.push("■仲直りのコツ");
+          L.push(S.quarrel);
+          L.push(B.quarrel);
+          L.push("");
+          L.push("■元気になる方法");
+          L.push(S.charge + " " + B.charge);
+          L.push("贈り物：" + S.gift);
+          L.push("");
+          L.push("■" + R.title);
+          L.push(relText);
+          if (compatText) { L.push(""); L.push("■あなたとの相性のコツ"); L.push(compatText); }
+          L.push("");
+          L.push("■実は…本音");
+          L.push(S.secret);
+          L.push(B.secret);
+          L.push("");
+          L.push("■今日からできる3つのこと");
+          acts.forEach(function (x, i) { L.push((i + 1) + ". " + x); });
+          latestCopyText = L.join("\n");
+
+          return html;
+        }
+
+        /* ================= 画面遷移 ================= */
+        function showSetup() {
+          if (loadingTimer) { clearInterval(loadingTimer); loadingTimer = null; }
+          el.setupView.classList.remove("hidden");
+          el.loadingView.classList.add("hidden");
+          el.profileCard.classList.add("hidden");
+          el.resultArea.classList.add("hidden");
+          el.resultArea.innerHTML = "";
+          setStep(1);
+          window.scrollTo(0, 0);
+        }
+
+        function showResult(opt) {
+          var html = build(opt);
+          el.resultArea.innerHTML = html;
+          el.pRel.textContent = relById(opt.rel).label;
+          el.pSign.textContent = opt.sign;
+          el.pBlood.textContent = BLOODS[opt.blood].label;
+          el.loadingView.classList.add("hidden");
+          el.profileCard.classList.remove("hidden");
+          el.resultArea.classList.remove("hidden");
+          setStep(2);
+          window.scrollTo(0, 0);
+
+          $("resetBtnBottom").addEventListener("click", showSetup);
+          $("copyResultBtn").addEventListener("click", copyResult);
+        }
+
+        function copyResult() {
+          var fb = $("copyFeedback");
+          function done(ok) { fb.textContent = ok ? "コピーしました" : "コピーできませんでした。長押しで文字を選んでコピーしてください"; }
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(latestCopyText).then(function () { done(true); }, function () { fallbackCopy(); });
+              return;
+            }
+          } catch (e) {}
+          fallbackCopy();
+          function fallbackCopy() {
+            try {
+              var ta = document.createElement("textarea");
+              ta.value = latestCopyText; ta.setAttribute("readonly", "");
+              ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select();
+              var ok = document.execCommand("copy");
+              document.body.removeChild(ta);
+              done(ok);
+            } catch (e2) { done(false); }
+          }
+        }
+
+        el.registerBtn.addEventListener("click", function () {
+          var msg = "";
+          if (!sel.rel) { msg = "「その人との関係」を選んでください。"; }
+          else if (!sel.sign) { msg = "「その人の星座」を選んでください。"; }
+          else if (!sel.blood) { msg = "「その人の血液型」を選んでください。"; }
+          if (msg) {
+            el.setupError.textContent = msg;
+            el.setupError.classList.add("show");
+            return;
+          }
+          var opt = {
+            rel: sel.rel, sign: sel.sign, blood: sel.blood,
+            name: el.nameInput.value.replace(/^\s+|\s+$/g, "").slice(0, 12),
+            mySign: el.mySign.value
+          };
+          el.setupError.classList.remove("show");
+          el.setupView.classList.add("hidden");
+          el.loadingView.classList.remove("hidden");
+          window.scrollTo(0, 0);
+          var i = 0;
+          el.loadingStepText.textContent = LOADING_STEPS[0];
+          loadingTimer = setInterval(function () {
+            i++;
+            if (i < LOADING_STEPS.length) {
+              el.loadingStepText.textContent = LOADING_STEPS[i];
+            } else {
+              clearInterval(loadingTimer); loadingTimer = null;
+              showResult(opt);
+            }
+          }, 700);
+        });
+
+        el.resetBtnTop.addEventListener("click", showSetup);
+      })();
+    </script>
+  </body>
+</html>
