@@ -651,13 +651,27 @@
           var P = byName(PERIODS, "id", opt.period);
           var seed = [P.id, dateKey(P.id), S.name, opt.blood, T.id].join("|");
 
-          var themeDo = pick(T.ok, 2, seed + "|t");
-          var signDo = pick(S.ok, 1, seed + "|s")[0];
+          var themeDo = pick(T.ok, 3, seed + "|t");
+          var signDoList = pick(S.ok, 2, seed + "|s");
           var bloodDo = pick(B.ok, 1, seed + "|b")[0];
           var five = pick(T.five, 1, seed + "|f")[0];
           var head = pick(T.head, 1, seed + "|h")[0];
-          var doList = [themeDo[0], themeDo[1], signDo, bloodDo];
-          var ngList = [pick(S.ng, 1, seed + "|ns")[0], pick(B.ng, 1, seed + "|nb")[0], pick(T.ng, 1, seed + "|nt")[0]];
+          var doList = [themeDo[0], themeDo[1], themeDo[2], signDoList[0], signDoList[1], bloodDo];
+          var themeNg = pick(T.ng, 2, seed + "|nt");
+          var ngList = [pick(S.ng, 1, seed + "|ns")[0], pick(B.ng, 1, seed + "|nb")[0], themeNg[0], themeNg[1]];
+          var LUCKY_COLORS=["赤","山吹色","若草色","空色","藤色","桃色","白","金色","紺色","橙色","水色","薄紫"];
+          var LUCKY_ITEMS=["ハンカチ","小さなメモ帳","お気に入りのペン","温かい飲み物","ミントの香り","木の小物","丸いもの","星の模様","手鏡","小さな植物","布の袋","キーホルダー"];
+          var LUCKY_PLACES=["窓際","玄関まわり","緑のある場所","水の近く","本のある場所","人の笑い声がする場所","高台や見晴らしのよい場所","いつもの散歩道","明るい店先","静かな隅の席"];
+          var luckyColor=pick(LUCKY_COLORS,1,seed+"|lc")[0];
+          var luckyItem=pick(LUCKY_ITEMS,1,seed+"|li")[0];
+          var luckyPlace=pick(LUCKY_PLACES,1,seed+"|lp")[0];
+          var luckyNumber=1+Math.floor(rng(seed+"|ln")()*9);
+          function starRow(label,key){var n=3+Math.floor(rng(seed+key)()*3);var s="";for(var i=0;i<5;i++){s+=i<n?"★":'<span class="off">★</span>';}return {label:label,n:n,html:'<div class="flow-item"><div class="flow-time">'+esc(label)+'</div><p><span class="stars stars-sm">'+s+'</span></p></div>'};}
+          var fortuneRows=[starRow("行動運","|st1"),starRow("ご縁運","|st2"),starRow("気持ちの安定","|st3"),starRow("ひらめき運","|st4")];
+          var WORDS=["「ありがとう」を、理由も添えて伝える","「助かったよ」と、具体的に伝える","「お疲れさま」を、先に声に出す","「どう思う？」と、相手の考えを聞く","「大丈夫、ゆっくりでいいよ」と伝える","「すごいね」より「工夫したね」とほめる","「ごめんね」を、短く早めに伝える","「楽しみにしてるね」と、未来の話をする"];
+          var wordAdvice=pick(WORDS,2,seed+"|w");
+          var MIND=["深呼吸を3回して、肩の力を抜く","今日できたことを、ひとつだけ数える","気になることは紙に書いて、頭の外に出す","温かい飲み物を、両手で持ってゆっくり飲む","空を見上げて、雲の形をひとつ見つける","好きな曲を1曲だけ、最後まで聴く","「まあ、なんとかなる」と声に出してみる","目を閉じて30秒、何も考えない時間をつくる"];
+          var mindAdvice=pick(MIND,2,seed+"|m");
           var slotRows = P.slots.map(function (lab, k) {
             return { label: lab, text: pick(SLOTS[S.el][k], 1, seed + "|slot" + k)[0] };
           });
@@ -686,6 +700,28 @@
           // 避けたい行動
           html += card("避けたほうがよい行動", list("ng-list", ngList) +
             '<p class="small">うっかりやってしまっても大丈夫。気づいたところから、やりなおせば十分です。</p>');
+
+          // 運気の目安
+          html += card(P.label + "の運気の目安", fortuneRows.map(function(r){return r.html;}).join("") +
+            '<p class="small">星の数は目安です。少ないところは「無理をしない日」と考えてください。</p>');
+
+          // ラッキーなもの
+          html += card("ラッキーなもの", '<div class="chips">' +
+            '<span class="chip">色：' + esc(luckyColor) + '</span>' +
+            '<span class="chip">持ち物：' + esc(luckyItem) + '</span>' +
+            '<span class="chip">場所：' + esc(luckyPlace) + '</span>' +
+            '<span class="chip">数字：' + luckyNumber + '</span></div>' +
+            '<p class="small" style="text-align:center;margin-top:10px;">無理にそろえなくて大丈夫です。目に入ったら「ラッキー」と思うくらいで十分です。</p>');
+
+          // 言葉かけと気持ち
+          html += card("人への言葉かけ・気持ちの整え方",
+            '<h3>かけるとよい言葉</h3>' + list("ok-list", wordAdvice) +
+            '<h3 style="margin-top:16px;">気持ちを整える小さなこと</h3>' + list("ok-list", mindAdvice));
+
+          // チェックリスト
+          html += card(P.label + "の開運チェックリスト",
+            '<p>できたら心の中でチェックしてください。1つでもできれば合格です。</p>' +
+            list("ok-list", [doList[0], five, wordAdvice[0], mindAdvice[0]]));
 
           // 他のテーマ
           var chips = THEMES.map(function (t) {
@@ -718,6 +754,18 @@
           L.push("");
           L.push("■避けたほうがよい行動");
           ngList.forEach(function (x) { L.push("✕" + x); });
+L.push("");
+          L.push("■運気の目安");
+          fortuneRows.forEach(function(r){L.push(r.label+"："+"★".repeat(r.n)+"☆".repeat(5-r.n));});
+          L.push("");
+          L.push("■ラッキーなもの");
+          L.push("色："+luckyColor+"／持ち物："+luckyItem+"／場所："+luckyPlace+"／数字："+luckyNumber);
+          L.push("");
+          L.push("■かけるとよい言葉");
+          wordAdvice.forEach(function(x){L.push("・"+x);});
+          L.push("");
+          L.push("■気持ちを整える小さなこと");
+          mindAdvice.forEach(function(x){L.push("・"+x);});
           latestCopyText = L.join("\n");
 
           return html;
