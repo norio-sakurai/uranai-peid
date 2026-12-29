@@ -1,0 +1,1366 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="星座と血液型を一度選ぶと保存され、次回からは開くだけで2027年の運勢が読める有料版の占いページです。iPhone・Android・パソコンで使えます。" />
+    <link rel="icon" href="data:," />
+    <title>2027年の運勢占い【有料版】｜星座×血液型</title>
+    <style>
+      :root {
+        --bg: #f7f3ea;
+        --surface: #fffdf8;
+        --surface-2: #f1e9d8;
+        --ink: #2e2a24;
+        --ink-soft: #5c554a;
+        --line: #ddd2ba;
+        --accent: #9d2c2c;
+        --accent-ink: #ffffff;
+        --gold: #a97e14;
+        --gold-soft: #f3e5bb;
+        --navy: #26324d;
+        --star: #d99a06;
+        --star-off: #d8d2c4;
+        --shadow: 0 2px 10px rgba(60, 48, 20, 0.10);
+        color-scheme: light;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #191713;
+          --surface: #24211c;
+          --surface-2: #2e2a23;
+          --ink: #f0ead9;
+          --ink-soft: #c4bba6;
+          --line: #4a4436;
+          --accent: #d96a5f;
+          --accent-ink: #1d0f0d;
+          --gold: #d9b545;
+          --gold-soft: #3d3419;
+          --navy: #aebadd;
+          --star: #e5b83c;
+          --star-off: #55503f;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+          color-scheme: dark;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "YuGothic", "Noto Sans JP", sans-serif;
+        font-size: 18px;
+        line-height: 1.75;
+      }
+
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 20px 16px 56px;
+      }
+
+      /* ヘッダー */
+      header.top {
+        position: relative;
+        background: var(--navy);
+        color: #f5efdd;
+        border-radius: 14px;
+        padding: 24px 22px 20px;
+        margin-bottom: 16px;
+        box-shadow: var(--shadow);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        header.top {
+          background: #232a3f;
+          color: #f5efdd;
+        }
+      }
+
+      .header-badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+
+      .h-badge {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        padding: 3px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        letter-spacing: 0.04em;
+      }
+
+      header.top h1 {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 27px;
+        line-height: 1.4;
+        margin: 0 0 6px;
+        letter-spacing: 0.02em;
+      }
+
+      header.top .today-line {
+        font-size: 17px;
+        opacity: 0.94;
+        margin: 0;
+        font-weight: 700;
+      }
+
+      header.top .sub {
+        font-size: 15.5px;
+        opacity: 0.88;
+        margin: 8px 0 0;
+        line-height: 1.6;
+      }
+
+      .face-box {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        text-align: center;
+        width: 92px;
+      }
+      .face-box img {
+        width: 76px;
+        height: 76px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #d9b545;
+        background: #ffffff;
+      }
+      .face-box .face-cap {
+        font-size: 12px;
+        font-weight: 700;
+        margin-top: 2px;
+        letter-spacing: 0.03em;
+      }
+      header.top h1, header.top .sub, header.top .today-line { padding-right: 100px; }
+
+      /* ステップ表示 */
+      .steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 16px;
+        font-size: 14.5px;
+        color: var(--ink-soft);
+      }
+
+      .step-pill {
+        padding: 5px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-weight: 700;
+        transition: all 0.25s ease;
+      }
+
+      .step-pill.active {
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-color: var(--accent);
+      }
+
+      /* カード共通 */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 22px 20px;
+        margin-bottom: 20px;
+        animation: fadeIn 0.35s ease-out;
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .card h2 {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 22px;
+        margin: 0 0 12px;
+        line-height: 1.45;
+      }
+
+      .card h3 {
+        font-size: 19px;
+        margin: 0 0 6px;
+        line-height: 1.5;
+      }
+
+      p {
+        margin: 0 0 12px;
+      }
+
+      .small {
+        font-size: 15px;
+        color: var(--ink-soft);
+      }
+
+      .field-label {
+        display: block;
+        font-weight: 700;
+        font-size: 18px;
+        margin: 18px 0 8px;
+      }
+
+      .field-label:first-of-type {
+        margin-top: 6px;
+      }
+
+      /* 星座・血液型ボタングリッド */
+      .sign-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 480px) {
+        .sign-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .sign-btn {
+        min-height: 68px;
+        font-size: 20px;
+        font-weight: 700;
+        font-family: inherit;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--ink);
+        cursor: pointer;
+        padding: 8px 4px;
+        line-height: 1.35;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+
+      .sign-btn .sign-sub {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 400;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      .sign-btn[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .sign-btn[aria-pressed="true"] .sign-sub {
+        color: var(--accent-ink);
+        opacity: 0.9;
+      }
+
+      .blood-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 480px) {
+        .blood-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .blood-btn {
+        min-height: 72px;
+        font-size: 25px;
+        font-weight: 700;
+        font-family: inherit;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        background: var(--surface-2);
+        color: var(--ink);
+        cursor: pointer;
+        padding: 10px 4px;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+
+      .blood-btn .blood-sub {
+        display: block;
+        font-size: 13px;
+        font-weight: 400;
+        color: var(--ink-soft);
+        margin-top: 2px;
+      }
+
+      .blood-btn[aria-pressed="true"] {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .blood-btn[aria-pressed="true"] .blood-sub {
+        color: var(--accent-ink);
+        opacity: 0.9;
+      }
+
+      .sign-btn:focus-visible,
+      .blood-btn:focus-visible,
+      button:focus-visible {
+        outline: 3px solid var(--gold);
+        outline-offset: 2px;
+      }
+
+      /* メインボタン・補助ボタン */
+      .btn-primary {
+        display: block;
+        width: 100%;
+        min-height: 60px;
+        margin-top: 22px;
+        font-size: 20px;
+        font-weight: 700;
+        font-family: inherit;
+        border: none;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        cursor: pointer;
+        padding: 14px 16px;
+      }
+
+      .btn-primary:active {
+        transform: translateY(1px);
+      }
+
+      .btn-big {
+        min-height: 74px;
+        font-size: 22px;
+        border-radius: 14px;
+      }
+
+      .btn-ghost {
+        min-height: 50px;
+        font-size: 16.5px;
+        font-weight: 700;
+        font-family: inherit;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        cursor: pointer;
+        padding: 10px 18px;
+      }
+
+      .error-msg {
+        display: none;
+        background: #fbe9e7;
+        color: #7c1d12;
+        border: 1px solid #e5a49c;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 16.5px;
+        margin-top: 16px;
+        font-weight: 700;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .error-msg {
+          background: #40201c;
+          color: #f3c1ba;
+          border-color: #7a443d;
+        }
+      }
+
+      .error-msg.show {
+        display: block;
+      }
+
+      /* 星詠み解析ローディング演出 */
+      .reading-loading-card {
+        text-align: center;
+        padding: 36px 20px;
+      }
+
+      .reading-spinner {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 16px;
+        border-radius: 50%;
+        border: 5px solid var(--gold-soft);
+        border-top-color: var(--accent);
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        to { transform: rotate(360deg); }
+      }
+
+      .reading-loading-title {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+
+      .reading-loading-step {
+        font-size: 16.5px;
+        color: var(--ink-soft);
+        min-height: 28px;
+      }
+
+      /* 選択プロファイル表示 */
+      .profile-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 22px;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .profile-values {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+      }
+
+      .profile-row .p-item {
+        font-size: 18px;
+      }
+
+      .profile-row .p-item b {
+        font-size: 21px;
+        color: var(--accent);
+      }
+
+      /* 総合診断 */
+      .stars {
+        color: var(--star);
+        font-size: 30px;
+        letter-spacing: 0.12em;
+        line-height: 1.2;
+      }
+
+      .stars .off {
+        color: var(--star-off);
+      }
+
+      .stars-sm {
+        font-size: 21px;
+      }
+
+      .overall-head {
+        text-align: center;
+        padding: 4px 0 6px;
+      }
+
+      .overall-label {
+        display: inline-block;
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--gold);
+        background: var(--gold-soft);
+        border: 1px solid var(--gold);
+        padding: 3px 14px;
+        border-radius: 999px;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+      }
+
+      .overall-title {
+        font-family: "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+        font-size: 25px;
+        font-weight: 700;
+        margin: 4px 0 4px;
+      }
+
+      .synthesis-box {
+        background: var(--surface-2);
+        border-left: 4px solid var(--accent);
+        border-radius: 8px;
+        padding: 14px 16px;
+        margin: 14px 0;
+        font-size: 17.5px;
+        line-height: 1.85;
+      }
+
+      .long-text {
+        font-size: 18.5px;
+        line-height: 1.9;
+      }
+
+      /* 4分野グリッド */
+      .sub-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      @media (max-width: 560px) {
+        .sub-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .sub-box {
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 16px 16px 10px;
+      }
+
+      .sub-box .sub-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 6px;
+      }
+
+      .sub-box h3 {
+        margin: 0;
+        font-size: 19px;
+      }
+
+      .sub-box p {
+        font-size: 16.5px;
+        line-height: 1.8;
+      }
+
+      /* ラッキー項目 */
+      .lucky-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      @media (max-width: 480px) {
+        .lucky-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .lucky-item {
+        border: 1.5px solid var(--gold);
+        background: var(--gold-soft);
+        border-radius: 12px;
+        padding: 12px 16px;
+      }
+
+      .lucky-item .lk-label {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: var(--gold);
+        letter-spacing: 0.06em;
+      }
+
+      .lucky-item .lk-value {
+        font-size: 21px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin-top: 2px;
+      }
+
+      .color-dot {
+        display: inline-block;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        vertical-align: -3px;
+        margin-right: 8px;
+        border: 1.5px solid rgba(0, 0, 0, 0.35);
+      }
+
+      /* 時間の流れ */
+      .flow-item {
+        display: flex;
+        gap: 14px;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .flow-item:first-of-type {
+        border-top: none;
+        padding-top: 4px;
+      }
+
+      .flow-time {
+        flex: 0 0 58px;
+        font-weight: 700;
+        font-size: 17px;
+        color: var(--accent);
+        padding-top: 2px;
+      }
+
+      .flow-item p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.85;
+      }
+
+      /* アドバイス・アクション行 */
+      .advice-box {
+        background: var(--surface-2);
+        border-radius: 12px;
+        padding: 18px;
+      }
+
+      .advice-box p {
+        margin: 0;
+      }
+
+      .action-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-top: 18px;
+      }
+
+      .copy-feedback {
+        font-size: 15.5px;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      footer.note {
+        font-size: 14.5px;
+        color: var(--ink-soft);
+        text-align: center;
+        padding: 8px 8px 0;
+        line-height: 1.7;
+      }
+
+      
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="face-box">
+          <img src="data:image/webp;base64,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" alt="鑑定するサックの顔" />
+          <div class="face-cap">鑑定：サック</div>
+        </div>
+        <div class="header-badges">
+          <span class="h-badge">2027年・有料版</span>
+          <span class="h-badge">星座・血液型を保存</span>
+        </div>
+        <h1>2027年の運勢<br />星座×血液型</h1>
+        <p class="today-line" id="todayLine"></p>
+        <p class="sub">一度「星座」と「血液型」を選ぶと保存されます。次回からは開くだけで、2027年の星めぐり鑑定が読めます。</p>
+      </header>
+
+      <!-- 進行ステップ（2段階） -->
+      <nav class="steps" id="stepsNav" aria-label="鑑定のステップ">
+        <span class="step-pill active" id="step1">1. 星座・血液型</span>
+        <span>›</span>
+        <span class="step-pill" id="step2">2. 2027年の鑑定結果</span>
+      </nav>
+
+      <!-- STEP 1: 星座・血液型 選択画面（毎回入力） -->
+      <section class="card hidden" id="setupView" aria-labelledby="setupTitle">
+        <h2 id="setupTitle">星座と血液型を選んでください</h2>
+        <p>あなたの星座と血液型から、2027年の運勢を星詠み鑑定します。一度選ぶとこの端末に保存されるので、次回からは選び直す必要はありません。</p>
+
+        <span class="field-label" id="signLabel">1. あなたの星座</span>
+        <div class="sign-grid" role="group" aria-labelledby="signLabel" id="signGrid"></div>
+        <p class="small" style="margin-top:10px;">※星座の下の日付は誕生日の目安です。ご自身の誕生日にあてはまる星座を押してください。</p>
+
+        <span class="field-label" id="bloodLabel">2. 血液型</span>
+        <div class="blood-grid" role="group" aria-labelledby="bloodLabel">
+          <button type="button" class="blood-btn" data-blood="A" aria-pressed="false">A型<span class="blood-sub">きちょうめん</span></button>
+          <button type="button" class="blood-btn" data-blood="B" aria-pressed="false">B型<span class="blood-sub">マイペース</span></button>
+          <button type="button" class="blood-btn" data-blood="O" aria-pressed="false">O型<span class="blood-sub">おおらか</span></button>
+          <button type="button" class="blood-btn" data-blood="AB" aria-pressed="false">AB型<span class="blood-sub">個性的</span></button>
+        </div>
+
+        <div class="error-msg" id="setupError" role="alert"></div>
+        <button type="button" class="btn-primary btn-big" id="registerBtn">保存して2027年の運勢を診断する</button>
+        <button type="button" class="btn-ghost hidden" id="cancelChangeBtn" style="margin-top:12px;width:100%;">変更をやめて、保存中の設定に戻る</button>
+      </section>
+
+      <!-- 星詠み解析中演出 -->
+      <section class="card reading-loading-card hidden" id="loadingView" aria-live="polite">
+        <div class="reading-spinner" aria-hidden="true"></div>
+        <div class="reading-loading-title">2027年の星めぐりを読み解いています...</div>
+        <div class="reading-loading-step" id="loadingStepText">2027年の星の配置を読み込んでいます...</div>
+      </section>
+
+      <!-- STEP 2: 選択内容の確認バー（今回の鑑定のみ） -->
+      <section class="card hidden" id="profileCard" aria-labelledby="profileTitle">
+        <div class="profile-row">
+          <div class="profile-values">
+            <span class="p-item" id="profileTitle">保存中の設定：</span>
+            <span class="p-item">星座 <b id="pSign"></b></span>
+            <span class="p-item">血液型 <b id="pBlood"></b></span>
+          </div>
+          <button type="button" class="btn-ghost" id="resetBtnTop">星座・血液型を変更する</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: 運勢鑑定結果 -->
+      <div id="resultArea" class="hidden">
+        <section class="card" aria-labelledby="overallTitle">
+          <div class="overall-head">
+            <div class="overall-label">2027年の総合運</div>
+            <div class="overall-title" id="overallTitle"></div>
+            <div class="stars" id="overallStars" aria-label=""></div>
+          </div>
+          <div class="synthesis-box" id="synthesisText"></div>
+          <p class="long-text" id="overallText"></p>
+          <p class="long-text" id="overallText2"></p>
+        </section>
+        <section class="card" aria-label="分野別運勢">
+          <h2>分野別の運勢</h2>
+          <div class="sub-grid">
+            <div class="sub-box"><div class="sub-top"><h3>恋愛運</h3><span class="stars stars-sm" id="loveStars"></span></div><p id="loveText"></p><p id="loveAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+            <div class="sub-box"><div class="sub-top"><h3>金運</h3><span class="stars stars-sm" id="moneyStars"></span></div><p id="moneyText"></p><p id="moneyAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+            <div class="sub-box"><div class="sub-top"><h3>仕事運</h3><span class="stars stars-sm" id="workStars"></span></div><p id="workText"></p><p id="workAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+            <div class="sub-box"><div class="sub-top"><h3>健康運</h3><span class="stars stars-sm" id="healthStars"></span></div><p id="healthText"></p><p id="healthAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+            <div class="sub-box"><div class="sub-top"><h3>家庭・人間関係運</h3><span class="stars stars-sm" id="familyStars"></span></div><p id="familyText"></p><p id="familyAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+            <div class="sub-box"><div class="sub-top"><h3>学び・趣味運</h3><span class="stars stars-sm" id="learnStars"></span></div><p id="learnText"></p><p id="learnAdv" style="margin-top:10px;padding-top:10px;border-top:1px dashed #cdbd96;font-weight:600;"></p></div>
+          </div>
+        </section>
+        <section class="card" aria-labelledby="flowTitle">
+          <h2 id="flowTitle">2027年の流れ</h2>
+          <div class="flow-item"><div class="flow-time">1〜3月</div><p id="flowQ1"></p></div>
+          <div class="flow-item"><div class="flow-time">4〜6月</div><p id="flowQ2"></p></div>
+          <div class="flow-item"><div class="flow-time">7〜9月</div><p id="flowQ3"></p></div>
+          <div class="flow-item"><div class="flow-time">10〜12月</div><p id="flowQ4"></p></div>
+        </section>
+        <section class="card" aria-label="月別運勢">
+          <h2>月別運勢（1月〜12月）</h2>
+          <div class="sub-grid" id="monthGrid"></div>
+        </section>
+        <section class="card" aria-label="運気の波">
+          <h2>運気の波</h2>
+          <div class="flow-item"><div class="flow-time">上がる時期</div><p id="peakText"></p></div>
+          <div class="flow-item"><div class="flow-time">気をつけたい時期</div><p id="cautionText"></p></div>
+        </section>
+        <section class="card" aria-labelledby="luckyTitle">
+          <h2 id="luckyTitle">2027年のラッキー</h2>
+          <div class="lucky-grid">
+            <div class="lucky-item"><div class="lk-label">ラッキーカラー</div><div class="lk-value" id="luckyColor"></div></div>
+            <div class="lucky-item"><div class="lk-label">ラッキーアイテム</div><div class="lk-value" id="luckyItem"></div></div>
+            <div class="lucky-item"><div class="lk-label">ラッキーナンバー</div><div class="lk-value" id="luckyNumber"></div></div>
+            <div class="lucky-item"><div class="lk-label">ラッキーな方角</div><div class="lk-value" id="luckyDirection"></div></div>
+            <div class="lucky-item"><div class="lk-label">ラッキーな曜日</div><div class="lk-value" id="luckyWeekday"></div></div>
+            <div class="lucky-item"><div class="lk-label">ラッキーフード</div><div class="lk-value" id="luckyFood"></div></div>
+          </div>
+        </section>
+        <section class="card" aria-label="開運アクション">
+          <h2>2027年の開運アクション</h2>
+          <div id="actionList" style="line-height:1.9;"></div>
+        </section>
+        <section class="card" aria-labelledby="adviceTitle">
+          <h2 id="adviceTitle">2027年のひとことアドバイス</h2>
+          <div class="advice-box"><p class="long-text" id="adviceText"></p></div>
+          <div class="action-bar">
+            <button type="button" class="btn-ghost" id="copyResultBtn">結果をコピーする</button>
+            <button type="button" class="btn-ghost" id="resetBtnBottom">星座・血液型を変更する</button>
+            <span class="copy-feedback" id="copyFeedback" aria-live="polite"></span>
+          </div>
+        </section>
+      </div>
+
+      <footer class="note">
+        このページは iPhone・Android・パソコンのブラウザでそのまま使えます（外部通信なし）。<br />選んだ星座と血液型は、この端末のブラウザにだけ保存されます。変更したいときは「星座・血液型を変更する」を押してください。<br />
+        星詠み鑑定の結果は、2027年を楽しく過ごすヒントとしてお役立てください。<br /><a href="https://norio-sakurai.github.io/haranbanjo-free/" target="_blank" rel="noopener">無料：波瀾万丈な人生を送る人ランキングはこちら</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // ---------- 保存機能（星座・血液型をこの端末に保存） ----------
+        var STORAGE_KEY = "uranai_seiza_paid_profile_v1";
+
+        function loadProfile() {
+          try {
+            var raw = window.localStorage.getItem(STORAGE_KEY);
+            if (!raw) return null;
+            var p = JSON.parse(raw);
+            if (!p || !BLOOD_TRAITS[p.blood]) return null;
+            for (var i = 0; i < SIGNS.length; i++) {
+              if (SIGNS[i].name === p.sign) return { sign: p.sign, blood: p.blood };
+            }
+            return null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function saveProfile(sign, blood) {
+          try {
+            window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ sign: sign, blood: blood, savedAt: Date.now() }));
+            return true;
+          } catch (e) {
+            return false;
+          }
+        }
+
+        var SIGNS = [
+          { name: "牡羊座", range: "3月21日〜4月19日", element: "火のエレメント", trait: "行動力と真っ直ぐな情熱" },
+          { name: "牡牛座", range: "4月20日〜5月20日", element: "地のエレメント", trait: "揺るぎない安定感と五感の鋭さ" },
+          { name: "双子座", range: "5月21日〜6月21日", element: "風のエレメント", trait: "豊かな好奇心と軽やかな発想" },
+          { name: "蟹座",   range: "6月22日〜7月22日", element: "水のエレメント", trait: "周囲を包み込む優しさと共感力" },
+          { name: "獅子座", range: "7月23日〜8月22日", element: "火のエレメント", trait: "華やかな明るさと堂々とした姿勢" },
+          { name: "乙女座", range: "8月23日〜9月22日", element: "地のエレメント", trait: "細やかな気配りと誠実な分析力" },
+          { name: "天秤座", range: "9月23日〜10月23日", element: "風のエレメント", trait: "洗練された調和感覚と社交性" },
+          { name: "蠍座",   range: "10月24日〜11月22日", element: "水のエレメント", trait: "深い洞察力と一途な集中力" },
+          { name: "射手座", range: "11月23日〜12月21日", element: "火のエレメント", trait: "前向きな探究心と広い視野" },
+          { name: "山羊座", range: "12月22日〜1月19日", element: "地のエレメント", trait: "コツコツ積み上げる誠実な実行力" },
+          { name: "水瓶座", range: "1月20日〜2月18日", element: "風のエレメント", trait: "独自の視点と自由なひらめき" },
+          { name: "魚座",   range: "2月19日〜3月20日", element: "水のエレメント", trait: "豊かな感受性と優しい直感力" }
+        ];
+
+        var BLOOD_TRAITS = {
+          A:  { label: "A型", desc: "丁寧な気配りと几帳面な準備力" },
+          B:  { label: "B型", desc: "マイペースな集中力と自由な感性" },
+          O:  { label: "O型", desc: "おおらかな包容力と前向きな決断力" },
+          AB: { label: "AB型", desc: "冷静なバランス感覚と洗練されたセンス" }
+        };
+
+        var selectedSign = "";
+        var selectedBlood = "";
+        var latestCopyText = "";
+        var loadingTimer = null;
+
+        // ---------- 日付ユーティリティ ----------
+        function pad(n) { return (n < 10 ? "0" : "") + n; }
+        function todayKey() {
+          var d = new Date();
+          return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+        }
+        var WEEKDAYS = ["日", "月", "火", "水", "木", "金", "土"];
+        function formatJP(key) {
+          var parts = key.split("-");
+          var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+          return Number(parts[0]) + "年" + Number(parts[1]) + "月" + Number(parts[2]) + "日（" + WEEKDAYS[d.getDay()] + "）";
+        }
+
+        // ---------- 決定的な乱数（同じ日の同じ星座×血液型は一貫した鑑定結果） ----------
+        function hashString(str) {
+          var h = 2166136261;
+          for (var i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = (h * 16777619) >>> 0;
+          }
+          return h >>> 0;
+        }
+        function mulberry32(seed) {
+          var a = seed >>> 0;
+          return function () {
+            a = (a + 0x6D2B79F5) >>> 0;
+            var t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        }
+        function pick(rng, arr) { return arr[Math.floor(rng() * arr.length)]; }
+        function scoreOf(rng) {
+          var r = rng();
+          if (r < 0.18) return 5;
+          if (r < 0.45) return 4;
+          if (r < 0.72) return 3;
+          if (r < 0.90) return 2;
+          return 1;
+        }
+
+        // ---------- 文章データ（2027年） ----------
+        var OVERALL_TITLES = {
+          5: ["飛躍の年・強い追い風が吹く2027年", "実りと笑顔が重なる最高の一年", "新しい扉が開く絶好調の年"],
+          4: ["順調に伸びる好調な2027年", "手応えを積み重ねる一年", "穏やかな追い風に乗る年"],
+          3: ["土台を整える安定の2027年", "自分のペースが活きる一年", "じっくり育てる実りの年"],
+          2: ["見直しと整え直しの2027年", "慎重に進むほど守られる一年", "ペースを落として整える年"],
+          1: ["充電と準備の2027年", "静かに力を蓄える一年", "無理せず自分をいたわる年"]
+        };
+        var OVERALL_OPEN = {
+          5: ["2027年は、あなたの努力が目に見える形になりやすい飛躍の年です。年の前半に蒔いた種が、後半には嬉しい実りとして返ってくるでしょう。人とのご縁も広がり、思いがけない好機に恵まれやすい一年です。","直感と行動力が噛み合う、勢いのある一年です。迷っていたことに自然と答えが見つかり、新しい挑戦にも背中を押される星回りです。あなたの持ち味が、そのまま幸運を引き寄せる鍵になります。","笑顔と幸運が重なる絶好調の年です。周囲からの評価や感謝の言葉が増え、自信を持って前に進めるでしょう。やりたかったことを始めるなら、今年がその年です。"],
+          4: ["2027年は穏やかな上昇気流に乗る好調な年です。予定していたことが順調に進み、小さな成功が積み重なって大きな手応えになっていきます。気持ちにもゆとりが生まれる一年です。","あなたの誠実な姿勢や持ち前のセンスが周囲に伝わりやすい年です。信頼が深まり、任されることや頼られることが増えるでしょう。無理をしなくても自然と良い流れに乗れます。","心と体のバランスが整いやすく、前向きに物事へ取り組める一年です。新しい工夫を少し取り入れるだけで、好調さがさらに広がっていきます。"],
+          3: ["2027年は大きな波風の少ない、落ち着いた安定の年です。派手な変化はなくても、日常の中に心地よい満足感が見つかります。丁寧な積み重ねが、来年以降の確かな追い風になります。","自分のペースを守ることで一年を気持ちよく過ごせる星回りです。急がず焦らず、足元を確かめながら進むのに向いた年です。いつもの習慣を大切にすることが運気を安定させます。","土台を整えるのに最適な一年です。住まいや持ち物、生活のリズムを見直すと、心にも余白が生まれます。じっくり育てたものが、後半に静かな実りを運んでくれるでしょう。"],
+          2: ["2027年は少し立ち止まって周囲を見渡したい年です。予定を詰め込みすぎず、余裕を持った計画を心がけると安心です。丁寧な確認が、今年のあなたをしっかり守ってくれます。","ささいなことで気を使いやすい一年ですが、それは大切な見直しのサインです。深呼吸して一歩引くことで冷静な判断力を取り戻せます。結果を急がず、できたことを数える年にしてください。","向かい風を感じる場面があっても、無理に押し切らないことが吉です。やり方を少し変える、時期をずらす、周囲に相談する。その柔らかさが今年の開運の鍵になります。"],
+          1: ["2027年は静かにエネルギーを蓄える充電の年です。無理に結果を急ぐより、心身を休めること自体が開運につながります。次の好調期に向けた、大切な準備の一年です。","省エネモードで過ごすのが正解の一年です。大きな決断や新しい挑戦は時期を見て進め、今年は身近な安心感を大切にしてください。温かい飲み物や十分な休息が運気を育てます。","自分を優しくねぎらうことがテーマの年です。頑張ってきた分だけ、休息も立派な前進です。年の後半には、少しずつ気持ちが上向いてくる兆しが見えてくるでしょう。"]
+        };
+        var OVERALL_CLOSE = {
+          5: "今年の良い流れを信じて、やりたかったことに一歩踏み出してみてください。年末には充実感あふれる笑顔で一年を締めくくれるはずです。",
+          4: "無理のない範囲で少しだけ新しい工夫を取り入れると、今年の好調さがさらに広がります。",
+          3: "大きな変化を求めなくても大丈夫です。今年の丁寧な積み重ねが、確かな未来につながります。",
+          2: "結果を急がず、小さな達成感を大切にしてください。その積み重ねが気持ちを明るく整えてくれます。",
+          1: "早めの休息とリラックスした時間が、来年の運気を大きく上向かせてくれます。"
+        };
+        var YEAR_THEMES = [
+          "今年のテーマは「ご縁を育てる」です。人とのつながりを大切にすると、思わぬ助けや嬉しい知らせが巡ってきます。",
+          "今年のテーマは「身軽になる」です。持ち物も予定も、少し減らすことで新しい運気が入る余白が生まれます。",
+          "今年のテーマは「続ける」です。小さな習慣を一年続けることが、年末に大きな自信となって返ってきます。",
+          "今年のテーマは「楽しむ」です。好きなことに時間を使うほど、運気の巡りが良くなる一年です。",
+          "今年のテーマは「整える」です。生活のリズムや住まいを整えることが、心の安定と運気の土台になります。",
+          "今年のテーマは「伝える」です。感謝や気持ちを言葉にすると、人間関係が温かく深まっていきます。"
+        ];
+        var CAT_OPEN = {
+          love: {5:"大切な人との心の距離がぐっと近づく年です。素直な気持ちが伝わりやすく、温かなご縁に恵まれます。",4:"温かな会話や気配りに恵まれ、心が和む一年です。信頼が少しずつ深まっていきます。",3:"穏やかで落ち着いた人間関係が続く年です。いつもの優しさが一番の魅力になります。",2:"言葉の行き違いに少しだけ気をつけたい年です。一呼吸おいて伝えると安心です。",1:"周囲に合わせすぎず、自分の心の休息を優先したい年です。自分を満たすことが近道です。"},
+          money: {5:"嬉しい臨時収入やお得な情報に恵まれやすい金運の年です。計画的な使い方が実りを大きくします。",4:"お金の流れが安定し、納得のいく使い方ができる一年です。貯める力も育ちます。",3:"収支のバランスが保たれた、堅実で落ち着いた金運です。無理のない計画が吉です。",2:"小さな出費が重なりやすい年です。購入前のひと呼吸がお金を守ります。",1:"今年は財布のひもを締め、今あるものを大切にするのが安心です。大きな決断は慎重に。"},
+          work: {5:"あなたの取り組みが高く評価され、大きな手応えを得られる年です。挑戦が実を結びます。",4:"集中力が高まり、予定していたことがスムーズにはかどる一年です。信頼も深まります。",3:"いつものペースで着実に役割を果たせる安定した運気です。丁寧さが評価されます。",2:"確認不足を防ぐため、メモや指差し確認を取り入れると安心な年です。",1:"新しいことを広げるより、今抱えていることの整理に向く年です。無理は禁物です。"},
+          health: {5:"体が軽くエネルギーに満ちて、前向きに過ごせる年です。軽い運動でさらに調子が上がります。",4:"体調が安定しており、規則正しいリズムで快適に過ごせる一年です。",3:"大きな不調はありませんが、こまめな水分補給と休憩が吉の年です。",2:"疲れがたまりやすい星回りなので、早めの休息を心がけたい年です。",1:"体からの小さなサインを大切にし、無理をしない過ごし方が一番の年です。"},
+          family: {5:"家族や身近な人との絆が深まる年です。一緒に過ごす時間が幸運を運びます。",4:"身近な人との会話が増え、温かな支え合いに恵まれる一年です。",3:"穏やかな日常が続き、安心感のある家庭運です。小さな感謝が効きます。",2:"身近な人ほど言葉に気をつけたい年です。聞く姿勢が関係を守ります。",1:"家族のために頑張りすぎないことが大切な年です。自分の時間も守りましょう。"},
+          learn: {5:"新しいことを吸収する力が冴える年です。学びや趣味が思わぬ才能を開きます。",4:"興味のあることに取り組むと、楽しく上達できる一年です。",3:"いつもの趣味をじっくり楽しむのに向いた年です。続けることが力になります。",2:"あれこれ広げすぎず、ひとつに絞ると満足感が得られる年です。",1:"無理に頑張らず、好きなものに触れるだけでも心が満たされる年です。"}
+        };
+        var CAT_MID = {
+          love: ["短い挨拶や「ありがとう」のひとことを添えるだけで、相手との信頼がより温かく深まります。","相手の話を最後までゆっくり聞く姿勢が、今年の対人運をさらに引き上げてくれます。","懐かしい知人や家族に連絡を取ってみると、心がほっとする嬉しいやり取りができそうです。"],
+          money: ["本当に長く使えるものかどうかを一呼吸おいて選ぶことで、満足度の高い買い物になります。","財布の中やレシートを軽く整理すると、お金の流れが整って無駄遣いを防げます。","大きな買い物はすぐに決めず、比較してから選ぶとより良い選択ができます。"],
+          work: ["やるべきことの順番を紙に書き出しておくと、頭の中がすっきりして効率が上がります。","ひとりで抱え込まず周囲に相談することで、思った以上に早く解決のヒントが見つかります。","区切りのよいところで軽く背伸びをして目を休めると、集中力が長く持続します。"],
+          health: ["温かい飲み物で体を内側から整えると、気持ちも前向きになります。","肩や首をゆっくり回して、血の巡りを良くしてあげてください。","夜はスマホやテレビを見る時間を少し控えめにすると、深い眠りで翌朝すっきり目覚められます。"],
+          family: ["一緒に食事をする時間を少し増やすと、会話が自然に弾みます。","身近な人の良いところを言葉にして伝えると、家庭の空気が明るくなります。","家の小さな修理や片付けを済ませると、気持ちまで整います。"],
+          learn: ["気になっていた本や講座に、まず少しだけ触れてみるのがおすすめです。","上手な人のやり方を真似ることから始めると、楽しく続けられます。","記録をつけると、自分の上達が見えて励みになります。"]
+        };
+        var SEASON_FLOW = {
+          q1: ["年の始まりは、目標をひとつに絞ると流れが整います。冬のうちに生活のリズムを整えておくと、春からの運気が安定します。","1〜3月は準備と見直しの時期です。持ち物や予定を軽くしておくと、新しいご縁が入りやすくなります。","年の前半の入り口では、無理なスタートダッシュより丁寧な助走が吉です。小さな習慣を始めるのに向いています。"],
+          q2: ["4〜6月は人との交流が活発になる時期です。誘いには前向きに応じると、嬉しい情報や助けに恵まれます。","春から初夏にかけて、気持ちが外へ向きやすくなります。新しい場所や人に触れることで運気が開きます。","4〜6月は計画を実行に移す時期です。年の初めに決めたことを、ひとつ形にしてみましょう。"],
+          q3: ["7〜9月は勢いが出やすい時期です。暑さで疲れをためないよう、休息を挟みながら進むと好調を保てます。","夏は楽しむことが開運の鍵です。好きなことや懐かしい人との時間に、運気の回復力があります。","7〜9月は中だるみに注意しつつ、やり方を少し変えると流れが戻ります。水分と睡眠を大切に。"],
+          q4: ["10〜12月は実りを収める時期です。今年頑張ったことを振り返り、自分をほめる時間を持ちましょう。","年の後半は、感謝を伝えることでご縁が深まります。年末の挨拶や連絡が来年の運気につながります。","10〜12月は来年への準備期間です。片付けや見直しを済ませると、新しい年を軽やかに迎えられます。"]
+        };
+        var MONTH_WORDS = {5:["絶好調","追い風","実りの月"],4:["好調","順調","手応え"],3:["安定","穏やか","整える月"],2:["慎重に","見直し","ゆっくり"],1:["充電","休息","準備の月"]};
+        var MONTH_TEXT = {
+          5: "勢いのある月です。やりたかったことに踏み出すと良い流れに乗れます。",
+          4: "順調に進みやすい月です。小さな成功を積み重ねましょう。",
+          3: "落ち着いた月です。いつものペースを大切に過ごしましょう。",
+          2: "確認と見直しに向く月です。予定に余裕を持たせると安心です。",
+          1: "充電の月です。無理をせず、休息と準備を優先しましょう。"
+        };
+        var ADVICE = [
+          "2027年の開運キーワードは「ひと呼吸」です。何かを決める前や返事をする前に、ゆっくり息をひとつ整えてみてください。その小さな余裕が、あなたの持つ本来の良さを最大限に引き出します。",
+          "2027年の開運キーワードは「感謝の言葉」です。身近な人への「ありがとう」をいつもより少し意識して口に出してみてください。温かい言葉は巡り巡って、あなたに心地よい幸運を運んでくれます。",
+          "2027年の開運キーワードは「身近な整理」です。机の上やバッグの中など、目の前の一か所だけをサッと整える習慣が、心に新しい運気の入り口を作ります。",
+          "2027年の開運キーワードは「自分のペース」です。周りのスピードと比べる必要はありません。昨日より少しでも前に進めた自分を認めることが、今年一番の開運アクションです。",
+          "2027年の開運キーワードは「小さな挑戦」です。月にひとつ、気になっていたことを試してみてください。その積み重ねが年末に大きな自信になります。",
+          "2027年の開運キーワードは「よく眠る」です。睡眠を整えることが、健康運も金運も人間関係も底上げしてくれる一年です。"
+        ];
+        var ACTIONS = ["月に一度、財布の中とレシートを整理する","身近な人に「ありがとう」を言葉で伝える","朝、窓を開けて深呼吸をする習慣をつける","気になっていた本を一冊、最後まで読む","持ち物をひとつ減らして、身軽になる","懐かしい知人に連絡を取ってみる","週に一度、好きな飲み物でゆっくり休む時間を作る","寝る前に、今日うまくいったことをひとつ思い出す","新しい場所へ、月に一度出かけてみる","予定を詰め込みすぎず、余白の日を作る"];
+        var LUCKY_COLORS = [
+          { name: "茜色（あかねいろ）", hex: "#b83b3b" }, { name: "山吹色", hex: "#e6a817" },
+          { name: "若草色", hex: "#7db85c" }, { name: "紺色（ネイビー）", hex: "#2b3e63" },
+          { name: "生成り色（アイボリー）", hex: "#efe6d0" }, { name: "藤色（ラベンダー）", hex: "#9b82c4" },
+          { name: "水色（スカイブルー）", hex: "#5ca8d6" }, { name: "桜色（ペールピンク）", hex: "#ebb0be" },
+          { name: "深緑（フォレストグリーン）", hex: "#2f6b48" }, { name: "金茶色（アンバー）", hex: "#c78528" }
+        ];
+        var LUCKY_ITEMS = ["清潔なハンカチ","腕時計","お気に入りのマグカップ","メモ帳とペン","眼鏡・眼鏡ケース","家の鍵・キーホルダー","折りたたみ傘","読みかけの本","小さな手鏡","エコバッグ","ストール・スカーフ","温かいお茶"];
+        var LUCKY_DIRECTIONS = ["北","北東","東","南東","南","南西","西","北西"];
+        var LUCKY_WEEKDAYS = ["月曜日","火曜日","水曜日","木曜日","金曜日","土曜日","日曜日"];
+        var LUCKY_FOODS = ["温かい味噌汁","旬の果物","おにぎり","温かいお茶","煮物","ヨーグルト","焼き魚","野菜たっぷりのスープ","甘いお菓子を少し","発酵食品"];
+
+        // ---------- DOM要素取得 ----------
+        var els = {};
+        [
+          "todayLine", "step1", "step2",
+          "setupView", "signGrid", "setupError", "registerBtn",
+          "loadingView", "loadingStepText",
+          "profileCard", "pSign", "pBlood", "resetBtnTop",
+          "resultArea", "overallTitle", "overallStars", "synthesisText", "overallText", "overallText2",
+          "loveStars", "loveText", "moneyStars", "moneyText",
+          "workStars", "workText", "healthStars", "healthText",
+          "familyStars", "familyText", "learnStars", "learnText",
+          "flowQ1", "flowQ2", "flowQ3", "flowQ4", "monthGrid", "peakText", "cautionText",
+          "luckyColor", "luckyItem", "luckyNumber", "luckyDirection", "luckyWeekday", "luckyFood",
+          "actionList", "adviceText",
+          "copyResultBtn", "resetBtnBottom", "copyFeedback", "cancelChangeBtn"
+        ].forEach(function (id) {
+          els[id] = document.getElementById(id);
+        });
+
+        var currentDay = todayKey();
+        els.todayLine.textContent = "2027年の運勢を、星座と血液型から読み解きます";
+
+        function setStep(num) {
+          els.step1.classList.toggle("active", num === 1);
+          els.step2.classList.toggle("active", num === 2);
+        }
+
+        // ---------- STEP 1: 星座・血液型ボタン生成 ----------
+        SIGNS.forEach(function (sign) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sign-btn";
+          btn.setAttribute("data-sign", sign.name);
+          btn.setAttribute("aria-pressed", "false");
+          btn.appendChild(document.createTextNode(sign.name));
+          var sub = document.createElement("span");
+          sub.className = "sign-sub";
+          sub.textContent = sign.range;
+          btn.appendChild(sub);
+          btn.addEventListener("click", function () {
+            setSign(sign.name);
+            els.setupError.classList.remove("show");
+          });
+          els.signGrid.appendChild(btn);
+        });
+
+        function setSign(name) {
+          selectedSign = name;
+          var btns = els.signGrid.querySelectorAll(".sign-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-sign") === name ? "true" : "false");
+          }
+        }
+
+        function setBlood(b) {
+          selectedBlood = b;
+          var btns = document.querySelectorAll(".blood-btn");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].setAttribute("aria-pressed", btns[i].getAttribute("data-blood") === b ? "true" : "false");
+          }
+        }
+
+        var bloodBtns = document.querySelectorAll(".blood-btn");
+        for (var i = 0; i < bloodBtns.length; i++) {
+          bloodBtns[i].addEventListener("click", function () {
+            setBlood(this.getAttribute("data-blood"));
+            els.setupError.classList.remove("show");
+          });
+        }
+
+        function findSignObj(name) {
+          for (var i = 0; i < SIGNS.length; i++) {
+            if (SIGNS[i].name === name) return SIGNS[i];
+          }
+          return SIGNS[0];
+        }
+
+        // ---------- 星詠み鑑定生成ロジック ----------
+        function starHTML(score) {
+          var s = "";
+          for (var i = 1; i <= 5; i++) {
+            s += i <= score ? "★" : '<span class="off">★</span>';
+          }
+          return s;
+        }
+
+        function starPlain(score) {
+          var s = "";
+          for (var i = 1; i <= 5; i++) s += i <= score ? "★" : "☆";
+          return s;
+        }
+
+
+        // ---------- 運ごとのアドバイス ----------
+        var CADV = {
+          love: {
+            h: ["気持ちは素直に伝えると、うまくいく年。思い切って、ひとこと送ってみましょう。", "会話の時間を大切に。感謝の言葉を添えると、さらに距離が縮まります。"],
+            m: ["焦らず、いつも通りの自然体で。相手の話を聞くことが、いちばんの近道です。", "小さな気づかいをひとつ。笑顔のあいさつから始めましょう。"],
+            l: ["今年は気持ちを急がないで。言葉は一呼吸おいてから、やさしく伝えましょう。", "ひとりの時間で自分を満たす年。好きなことで、心を整えて。"]
+          },
+          money: {
+            h: ["良い流れの年。大きな出費は計画的に。貯金や積立を、少し増やすのも◎。", "収入のチャンスに気づきやすい年。情報を集めて、行動に移してみましょう。"],
+            m: ["家計の見直しに向く年。レシートや支出を、ざっと振り返ってみましょう。", "買い物は、必要なものを先にメモ。ほしいものは、ひと晩おいてから。"],
+            l: ["衝動買いに注意の年。買う前に、必要かどうかを一度考えて。", "大きな決断や、お金の貸し借りは、今年は控えめに。"]
+          },
+          work: {
+            h: ["力を発揮できる年。大事な話や提案は、午前中に進めると◎。", "チャレンジに向く年。気になっていたことに、一歩踏み出しましょう。"],
+            m: ["やることを3つに絞ると、はかどります。ひとつずつ丁寧に。", "周りへの声かけが、流れを良くします。確認はこまめに。"],
+            l: ["無理せず、ミスを防ぐ年。確認をいつもより一回多くしましょう。", "急ぎの判断は避けて、ひと呼吸。難しいことは、時期をずらしても大丈夫。"]
+          },
+          health: {
+            h: ["体が軽い年。ウォーキングなど、軽い運動で、さらに調子が上がります。", "元気な年こそ、水分と睡眠は忘れずに。無理のしすぎには注意。"],
+            m: ["いつものリズムを守って。食事の時間と、十分な睡眠を大切に。", "肩や首を、こまめにほぐしましょう。深呼吸も効果的です。"],
+            l: ["疲れがたまりやすい年。早めに休んで、温かい飲み物でひと息を。", "無理は禁物。つらいときは、休む勇気を。体調に不安があれば、早めに受診を。"]
+          },
+          family: {
+            h: ["家族との時間を増やすほど、運気が上がる年です。", "身近な人への感謝を言葉にすると、絆が深まります。"],
+            m: ["いつもの日常を大切に。小さな会話が安心感を作ります。", "家の片付けを少しずつ進めると、気持ちも整います。"],
+            l: ["身近な人ほど、言葉はやさしく。聞く姿勢を大切に。", "頑張りすぎないで。自分の時間も、しっかり守りましょう。"]
+          },
+          learn: {
+            h: ["新しい学びに挑戦すると、才能が開く年です。", "趣味に時間を使うほど、運気の巡りが良くなります。"],
+            m: ["好きなことを続けることが、一番の上達法です。", "記録をつけると、自分の成長が見えて励みになります。"],
+            l: ["あれこれ広げず、ひとつに絞ると満足感が得られます。", "無理に頑張らず、好きなものに触れるだけでも十分です。"]
+          }
+        };
+
+        function generateAndRender(signName, bloodCode) {
+          var signObj = findSignObj(signName);
+          var bloodObj = BLOOD_TRAITS[bloodCode];
+          var rng = mulberry32(hashString(signName + "|" + bloodCode + "|2027|UNSEI"));
+
+          var overall = scoreOf(rng);
+          var cats = ["love", "money", "work", "health", "family", "learn"];
+          var catLabels = { love: "恋愛運", money: "金運", work: "仕事運", health: "健康運", family: "家庭・人間関係運", learn: "学び・趣味運" };
+          var scores = {};
+          cats.forEach(function (c) { scores[c] = scoreOf(rng); });
+
+          var title = pick(rng, OVERALL_TITLES[overall]);
+          var synthesis =
+            "【星めぐり統合プロファイル】" +
+            signObj.name + "（" + signObj.element + "）が持つ「" + signObj.trait + "」と、" +
+            bloodObj.label + "ならではの「" + bloodObj.desc + "」を2027年の星回りと照合しました。";
+          var overallBody = pick(rng, OVERALL_OPEN[overall]) + OVERALL_CLOSE[overall];
+          var overallBody2 = pick(rng, YEAR_THEMES);
+
+          function makeCat(cat) {
+            return CAT_OPEN[cat][scores[cat]] + pick(rng, CAT_MID[cat]);
+          }
+          var bodies = {};
+          cats.forEach(function (c) { bodies[c] = makeCat(c); });
+
+          var flowQ1 = pick(rng, SEASON_FLOW.q1);
+          var flowQ2 = pick(rng, SEASON_FLOW.q2);
+          var flowQ3 = pick(rng, SEASON_FLOW.q3);
+          var flowQ4 = pick(rng, SEASON_FLOW.q4);
+
+          var monthScores = [];
+          var monthWords = [];
+          for (var m = 0; m < 12; m++) {
+            var ms = scoreOf(rng);
+            monthScores.push(ms);
+            monthWords.push(pick(rng, MONTH_WORDS[ms]));
+          }
+          var maxMs = Math.max.apply(null, monthScores);
+          var minMs = Math.min.apply(null, monthScores);
+          var peakMonths = [], cautionMonths = [];
+          monthScores.forEach(function (ms, i) {
+            if (ms === maxMs) peakMonths.push((i + 1) + "月");
+            if (ms === minMs) cautionMonths.push((i + 1) + "月");
+          });
+          var peakText = peakMonths.join("・") + "は運気が上がる時期です。やりたかったことや大事な話は、この時期に進めると良い流れに乗れます。";
+          var cautionText = cautionMonths.join("・") + "は少し慎重にいきたい時期です。予定に余裕を持たせ、確認と休息を優先すると安心です。";
+
+          var luckyColorObj = pick(rng, LUCKY_COLORS);
+          var luckyItemVal = pick(rng, LUCKY_ITEMS);
+          var luckyNumVal = (1 + Math.floor(rng() * 99)) + "番";
+          var luckyDirVal = pick(rng, LUCKY_DIRECTIONS) + "の方角";
+          var luckyWeekdayVal = pick(rng, LUCKY_WEEKDAYS);
+          var luckyFoodVal = pick(rng, LUCKY_FOODS);
+          var adviceBody = pick(rng, ADVICE);
+
+          var actionPool = ACTIONS.slice();
+          var actions = [];
+          for (var a = 0; a < 3; a++) {
+            var ai = Math.floor(rng() * actionPool.length);
+            actions.push(actionPool.splice(ai, 1)[0]);
+          }
+
+          els.pSign.textContent = signObj.name;
+          els.pBlood.textContent = bloodObj.label;
+          els.overallTitle.textContent = title;
+          els.overallStars.innerHTML = starHTML(overall);
+          els.overallStars.setAttribute("aria-label", "総合運 星" + overall + "つ");
+          els.synthesisText.textContent = synthesis;
+          els.overallText.textContent = overallBody;
+          els.overallText2.textContent = overallBody2;
+
+          cats.forEach(function (c) {
+            els[c + "Stars"].innerHTML = starHTML(scores[c]);
+            els[c + "Text"].textContent = bodies[c];
+          });
+
+          var advRng = mulberry32(hashString(signName + "|" + bloodCode + "|2027|ADV"));
+          var advs = {};
+          cats.forEach(function (c) {
+            var sc = scores[c];
+            advs[c] = "アドバイス：" + pick(advRng, CADV[c][sc >= 4 ? "h" : (sc === 3 ? "m" : "l")]);
+            document.getElementById(c + "Adv").textContent = advs[c];
+          });
+
+          els.flowQ1.textContent = flowQ1;
+          els.flowQ2.textContent = flowQ2;
+          els.flowQ3.textContent = flowQ3;
+          els.flowQ4.textContent = flowQ4;
+
+          var monthHtml = "";
+          for (var i = 0; i < 12; i++) {
+            monthHtml += '<div class="sub-box"><div class="sub-top"><h3>' + (i + 1) + '月</h3>' +
+              '<span class="stars stars-sm">' + starHTML(monthScores[i]) + "</span></div>" +
+              "<p><b>" + monthWords[i] + "</b><br />" + MONTH_TEXT[monthScores[i]] + "</p></div>";
+          }
+          els.monthGrid.innerHTML = monthHtml;
+          els.peakText.textContent = peakText;
+          els.cautionText.textContent = cautionText;
+
+          els.luckyColor.innerHTML = "";
+          var dot = document.createElement("span");
+          dot.className = "color-dot";
+          dot.style.backgroundColor = luckyColorObj.hex;
+          els.luckyColor.appendChild(dot);
+          els.luckyColor.appendChild(document.createTextNode(luckyColorObj.name));
+          els.luckyItem.textContent = luckyItemVal;
+          els.luckyNumber.textContent = luckyNumVal;
+          els.luckyDirection.textContent = luckyDirVal;
+          els.luckyWeekday.textContent = luckyWeekdayVal;
+          els.luckyFood.textContent = luckyFoodVal;
+
+          els.actionList.innerHTML = actions.map(function (t, i) {
+            return "<p style=\"margin:0 0 6px;\">" + (i + 1) + ". " + t + "</p>";
+          }).join("");
+          els.adviceText.textContent = adviceBody;
+
+          var lines = [
+            "【2027年の運勢占い】",
+            "対象：" + signObj.name + " × " + bloodObj.label,
+            "総合運：" + starPlain(overall) + "（" + title + "）",
+            overallBody,
+            overallBody2,
+            ""
+          ];
+          cats.forEach(function (c) {
+            lines.push(catLabels[c] + "　" + starPlain(scores[c]) + "　" + bodies[c] + "（" + advs[c] + "）");
+          });
+          lines.push("");
+          lines.push("■2027年の流れ");
+          lines.push("1〜3月：" + flowQ1);
+          lines.push("4〜6月：" + flowQ2);
+          lines.push("7〜9月：" + flowQ3);
+          lines.push("10〜12月：" + flowQ4);
+          lines.push("");
+          lines.push("■月別運勢");
+          for (var j = 0; j < 12; j++) {
+            lines.push((j + 1) + "月　" + starPlain(monthScores[j]) + "　" + monthWords[j] + "　" + MONTH_TEXT[monthScores[j]]);
+          }
+          lines.push("");
+          lines.push("運気が上がる時期：" + peakText);
+          lines.push("気をつけたい時期：" + cautionText);
+          lines.push("ラッキーカラー：" + luckyColorObj.name + "／ラッキーアイテム：" + luckyItemVal);
+          lines.push("ラッキーナンバー：" + luckyNumVal + "／ラッキーな方角：" + luckyDirVal);
+          lines.push("ラッキーな曜日：" + luckyWeekdayVal + "／ラッキーフード：" + luckyFoodVal);
+          lines.push("開運アクション：" + actions.join("／"));
+          lines.push("2027年のひとことアドバイス：" + adviceBody);
+          latestCopyText = lines.join("\n");
+        }
+
+        // ---------- 診断ボタン押下（星詠み解析演出 → 結果表示） ----------
+        els.registerBtn.addEventListener("click", function () {
+          els.setupError.classList.remove("show");
+          if (!selectedSign) {
+            els.setupError.textContent = "1. あなたの星座のボタンを押して選んでください。";
+            els.setupError.classList.add("show");
+            return;
+          }
+          if (!selectedBlood) {
+            els.setupError.textContent = "2. 血液型のボタンを押して選んでください（A・B・O・AB）。";
+            els.setupError.classList.add("show");
+            return;
+          }
+
+          var saved = saveProfile(selectedSign, selectedBlood);
+          els.copyFeedback.textContent = saved ? "" : "※この端末では保存できませんでした（プライベートモードなど）。次回は選び直しが必要です。";
+          els.cancelChangeBtn.classList.add("hidden");
+          els.setupView.classList.add("hidden");
+          els.loadingView.classList.remove("hidden");
+          els.loadingView.scrollIntoView({ behavior: "smooth", block: "center" });
+
+          var steps = [
+            "2027年の星の配置を読み込んでいます...",
+            selectedSign + "のエレメントと" + selectedBlood + "型の気質を星めぐりと照合中...",
+            "分野別運勢・月別運勢・2027年のラッキーを整えています..."
+          ];
+          var idx = 0;
+          els.loadingStepText.textContent = steps[0];
+
+          if (loadingTimer) clearInterval(loadingTimer);
+          loadingTimer = setInterval(function () {
+            idx++;
+            if (idx < steps.length) {
+              els.loadingStepText.textContent = steps[idx];
+            }
+          }, 400);
+
+          setTimeout(function () {
+            clearInterval(loadingTimer);
+            generateAndRender(selectedSign, selectedBlood);
+            els.loadingView.classList.add("hidden");
+            els.profileCard.classList.remove("hidden");
+            els.resultArea.classList.remove("hidden");
+            setStep(2);
+            els.profileCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 1250);
+        });
+
+        // ---------- 星座・血液型を変更する（新しく診断するまでは保存中の設定を残す） ----------
+        function resetToSelection() {
+          var saved = loadProfile();
+          setSign(saved ? saved.sign : "");
+          setBlood(saved ? saved.blood : "");
+          els.copyFeedback.textContent = "";
+          els.setupError.classList.remove("show");
+          els.profileCard.classList.add("hidden");
+          els.resultArea.classList.add("hidden");
+          els.setupView.classList.remove("hidden");
+          if (saved) els.cancelChangeBtn.classList.remove("hidden");
+          else els.cancelChangeBtn.classList.add("hidden");
+          setStep(1);
+          els.setupView.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+
+        // ---------- 保存中の設定で2027年の運勢をすぐ表示 ----------
+        function showSavedResult(profile) {
+          setSign(profile.sign);
+          setBlood(profile.blood);
+          generateAndRender(profile.sign, profile.blood);
+          els.setupView.classList.add("hidden");
+          els.loadingView.classList.add("hidden");
+          els.cancelChangeBtn.classList.add("hidden");
+          els.profileCard.classList.remove("hidden");
+          els.resultArea.classList.remove("hidden");
+          setStep(2);
+        }
+
+        els.cancelChangeBtn.addEventListener("click", function () {
+          var saved = loadProfile();
+          if (saved) {
+            showSavedResult(saved);
+            els.profileCard.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        });
+
+        els.resetBtnTop.addEventListener("click", resetToSelection);
+        els.resetBtnBottom.addEventListener("click", resetToSelection);
+
+        // ---------- 鑑定結果コピー ----------
+        els.copyResultBtn.addEventListener("click", function () {
+          if (!latestCopyText) return;
+          var ta = document.createElement("textarea");
+          ta.value = latestCopyText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            els.copyFeedback.textContent = "結果をコピーしました！";
+          } catch (e) {
+            els.copyFeedback.textContent = "コピーできませんでした。画面を選択してコピーしてください。";
+          }
+          document.body.removeChild(ta);
+        });
+
+        // ---------- 初期化：直接「星座・血液型」選択画面へ ----------
+        els.loadingView.classList.add("hidden");
+        var savedProfile = loadProfile();
+        if (savedProfile) {
+          showSavedResult(savedProfile);
+        } else {
+          setStep(1);
+          els.setupView.classList.remove("hidden");
+          els.profileCard.classList.add("hidden");
+          els.resultArea.classList.add("hidden");
+        }
+
+      })();
+    </script>
+  </body>
+</html>
